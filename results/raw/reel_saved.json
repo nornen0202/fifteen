@@ -1,0 +1,129 @@
+{
+ "cmd": "node spikes/reel/measure.mjs --artifacts <폴더> --out results/raw/reel_saved.json --throttle 1 --save <artifacts>/videos/reel.mp4",
+ "mode": "cdp",
+ "started": "2026-12-25T21:48:25.604Z",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 100,
+    "freeMemMB": 432
+   },
+   "query": "",
+   "repeat": 0,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 68.5,
+    "workerMs": 150.9
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "no-preference",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 2110.4,
+   "totalMs": 3499,
+   "detail": {
+    "drawMs": 213.9,
+    "waitMs": 1123.1,
+    "flushMuxMs": 33.7,
+    "chunks": 450
+   },
+   "bytes": 5970084,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 2
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.3
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.1
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.3
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 0.6
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 66,
+    "workerMs": 116.6
+   }
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "env": {
+  "time": "2026-12-25T21:48:29.765Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hints": {
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "159"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "159.0.8154.113"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159.0.8154.113"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0"
+  },
+  "cores": 12,
+  "deviceMemoryGB": 16,
+  "secureContext": true,
+  "crossOriginIsolated": true,
+  "webgpu": true,
+  "webcodecs": true
+ }
+}

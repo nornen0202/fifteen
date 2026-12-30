@@ -1,0 +1,177 @@
+{
+ "note": "데스크톱에서 Chrome 프로세스 전체를 늦춘 대리 수치. 휴대폰 실측이 아니다. 내려받는 시간은 localhost라 거의 없다",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 9,
+    "freeMB": 4367
+   },
+   "engine_ready_ms": 621,
+   "photo_1mp": {
+    "decode": 26,
+    "copy": 5,
+    "infer": 20,
+    "total": 54
+   },
+   "photo_12mp": {
+    "decode": 103,
+    "copy": 39,
+    "infer": 31,
+    "total": 163
+   },
+   "screenshot_two_inferences": {
+    "decode": 68,
+    "copy": 32,
+    "infer": 54,
+    "total": 154
+   },
+   "five_samples_to_cover_ms": 718,
+   "reel_ms": 1963
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 28,
+    "freeMB": 4698
+   },
+   "engine_ready_ms": 654,
+   "photo_1mp": {
+    "decode": 23,
+    "copy": 5,
+    "infer": 22,
+    "total": 63
+   },
+   "photo_12mp": {
+    "decode": 96,
+    "copy": 41,
+    "infer": 26,
+    "total": 160
+   },
+   "screenshot_two_inferences": {
+    "decode": 46,
+    "copy": 24,
+    "infer": 36,
+    "total": 105
+   },
+   "five_samples_to_cover_ms": 569,
+   "reel_ms": 1812
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 15,
+    "freeMB": 4889
+   },
+   "engine_ready_ms": 589,
+   "photo_1mp": {
+    "decode": 21,
+    "copy": 6,
+    "infer": 21,
+    "total": 54
+   },
+   "photo_12mp": {
+    "decode": 101,
+    "copy": 45,
+    "infer": 23,
+    "total": 166
+   },
+   "screenshot_two_inferences": {
+    "decode": 40,
+    "copy": 21,
+    "infer": 37,
+    "total": 98
+   },
+   "five_samples_to_cover_ms": 548,
+   "reel_ms": 1861
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=11 achieved=4.26x run_slice=2.9ms",
+   "host": {
+    "cpuBusyPct": 17,
+    "freeMB": 4976
+   },
+   "engine_ready_ms": 1646,
+   "photo_1mp": {
+    "decode": 161,
+    "copy": 31,
+    "infer": 132,
+    "total": 327
+   },
+   "photo_12mp": {
+    "decode": 509,
+    "copy": 209,
+    "infer": 114,
+    "total": 809
+   },
+   "screenshot_two_inferences": {
+    "decode": 260,
+    "copy": 130,
+    "infer": 234,
+    "total": 605
+   },
+   "five_samples_to_cover_ms": 1942,
+   "reel_ms": 8643
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=11 achieved=4.25x run_slice=2.9ms",
+   "host": {
+    "cpuBusyPct": 56,
+    "freeMB": 2898
+   },
+   "engine_ready_ms": 1795,
+   "photo_1mp": {
+    "decode": 168,
+    "copy": 22,
+    "infer": 112,
+    "total": 301
+   },
+   "photo_12mp": {
+    "decode": 416,
+    "copy": 223,
+    "infer": 110,
+    "total": 746
+   },
+   "screenshot_two_inferences": {
+    "decode": 205,
+    "copy": 110,
+    "infer": 169,
+    "total": 481
+   },
+   "five_samples_to_cover_ms": 1921,
+   "reel_ms": 7478
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=10 achieved=4.25x run_slice=2.8ms",
+   "host": {
+    "cpuBusyPct": 22,
+    "freeMB": 3689
+   },
+   "engine_ready_ms": 1718,
+   "photo_1mp": {
+    "decode": 139,
+    "copy": 30,
+    "infer": 139,
+    "total": 286
+   },
+   "photo_12mp": {
+    "decode": 413,
+    "copy": 189,
+    "infer": 93,
+    "total": 695
+   },
+   "screenshot_two_inferences": {
+    "decode": 243,
+    "copy": 130,
+    "infer": 193,
+    "total": 540
+   },
+   "five_samples_to_cover_ms": 2061,
+   "reel_ms": 7382
+  }
+ ]
+}

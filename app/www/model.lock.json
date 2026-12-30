@@ -1,0 +1,38 @@
+{
+ "dim": 1280,
+ "mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "files": {
+  "model.onnx": {
+   "sha256": "9ae9ee504af4b28a61babf7e62ce5228d1d7318729778197342d4146d9a7f8c5",
+   "bytes": 4998108,
+   "derived_from": "d6c3f7192321fe1e98fd8c906cb401149c7323514a3e030304d8f6bf43fe04b8"
+  },
+  "heads.bin": {
+   "sha256": "8a9df85f135606dbf0c89bcecdb0e94afb066784fbfc736210f39b69c3b392fa",
+   "bytes": 10240
+  }
+ },
+ "score": {
+  "bias": 40.7861620952986,
+  "head_npz_sha256": "743a4f3c90924b7991732c13c91cc852152758d881561f922e091d2c861c6be4"
+ },
+ "not_pet": {
+  "bias": -2.1461868286132812,
+  "threshold": -0.38569220900535583,
+  "input": "unit length",
+  "source": "results/raw/phase2_abuse2_d1_dev.json"
+ },
+ "duplicate": {
+  "cos": 0.8275352716445923,
+  "source": "results/raw/phase2_dup_d1_dev.json"
+ }
+}

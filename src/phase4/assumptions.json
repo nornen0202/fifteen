@@ -1,0 +1,30 @@
+{
+ "fixed_on": "2026-12-28",
+ "note": "계산하기 전에 고정한 가정. 결과를 보고 바꾸지 않는다. 낙관이 외부 기준값, 기준이 절반, 보수가 4분의 1이다(금액과 결제 수단 제외).",
+ "users": {"volunteers": 20, "pet_owners": 280, "visitors": 700, "source": "우리 가정(근거 자료 없음)"},
+ "scenarios": {
+  "low": {"visitor_rate": 0.004, "pet_rate": 0.005, "gift_rm": 10, "method": "fpx"},
+  "base": {"visitor_rate": 0.008, "pet_rate": 0.01, "gift_rm": 25, "method": "ewallet"},
+  "high": {"visitor_rate": 0.016, "pet_rate": 0.02, "gift_rm": 50, "method": "ewallet"}
+ },
+ "scenario_sources": {
+  "visitor_rate": {"url": "https://mrbenchmarks.com/website-performance", "quote": "Among website visitors from all traffic sources, 1.6% made a donation", "checked": "2026-12-28"},
+  "pet_rate": {"url": "https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows/", "quote": "AI apps monetize their downloads around 20% better than non-AI apps (2.4% to 2% at the median)", "checked": "2026-12-28"},
+  "gift_rm": {"url": "https://thesun.my/news/increase-medical-crowdfunding-cases/", "quote": "most donors contributing between RM10 and RM50 per campaign", "checked": "2026-12-28"}
+ },
+ "fees": {"fpx": {"flat_rm": 1.25}, "ewallet": {"rate": 0.015}, "source": {"url": "https://main.billplz.com/pricing/", "quote": "Basic: FPX B2C RM1.25, 전자지갑과 DuitNow QR 1.5%. 공개 요율이며 계약 요율이 아니다", "checked": "2026-12-28"}},
+ "campaigns_per_volunteer": 3,
+ "opens_per_visitor": 2,
+ "rm_per_usd": 5,
+ "mixes": {"fewer_visitors": {"volunteers": 20, "pet_owners": 580, "visitors": 400}, "more_visitors": {"volunteers": 20, "pet_owners": 80, "visitors": 900}},
+ "days_per_month": 30,
+ "platform": {
+  "checked": "2026-12-28",
+  "sources": {"workers": "https://developers.cloudflare.com/workers/platform/pricing/", "d1": "https://developers.cloudflare.com/d1/platform/pricing/", "d1_size": "https://developers.cloudflare.com/d1/platform/limits/", "kv": "https://developers.cloudflare.com/kv/platform/pricing/"},
+  "free_per_day": {"requests": 100000, "d1_rows_read": 5000000, "d1_rows_written": 100000, "kv_reads": 100000, "kv_writes": 1000},
+  "free_stored": {"kv_bytes": 1000000000, "d1_bytes": 500000000},
+  "paid_usd_per_month": 5,
+  "paid_included": {"requests": 10000000, "cpu_ms": 30000000, "d1_rows_read": 25000000000, "d1_rows_written": 50000000, "kv_reads": 10000000, "kv_writes": 1000000, "kv_bytes": 1000000000, "d1_bytes": 5000000000},
+  "paid_usd_per_extra": {"requests": [0.3, 1000000], "cpu_ms": [0.02, 1000000], "d1_rows_read": [0.001, 1000000], "d1_rows_written": [1.0, 1000000], "kv_reads": [0.5, 1000000], "kv_writes": [5.0, 1000000], "kv_bytes": [0.5, 1000000000], "d1_bytes": [0.75, 1000000000]}
+ }
+}

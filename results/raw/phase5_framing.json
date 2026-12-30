@@ -1,0 +1,61 @@
+{
+ "photos": 200,
+ "good": 0.9,
+ "bootstrap": 10000,
+ "seed": 2027,
+ "target_diff": 0.1,
+ "chosen": {
+  "n": 3,
+  "by": "mean",
+  "T": 2,
+  "reach": 0.2,
+  "center_reach": 0.3
+ },
+ "stop_center_vs_model": {
+  "from": 0.86,
+  "to": 0.91,
+  "diff": 0.05,
+  "ci95": [
+   0.005,
+   0.095
+  ],
+  "better": 16,
+  "worse": 6
+ },
+ "met": false,
+ "start_reach_09_vs_03_center": {
+  "from": 0.42,
+  "to": 0.77,
+  "diff": 0.35,
+  "ci95": [
+   0.275,
+   0.425
+  ],
+  "better": 76,
+  "worse": 6
+ },
+ "start_model": 0.875,
+ "dev": {
+  "center": 0.91,
+  "model": 0.98,
+  "start_now": 0.49,
+  "start_new": 0.86
+ },
+ "time": [
+  {
+   "throttle": 1,
+   "windows_ms": 78,
+   "photo_ms": 45
+  },
+  {
+   "throttle": 4,
+   "windows_ms": 368,
+   "photo_ms": 214
+  },
+  {
+   "throttle": 6,
+   "windows_ms": 543,
+   "photo_ms": 317
+  }
+ ]
+}

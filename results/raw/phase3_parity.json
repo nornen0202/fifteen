@@ -1,0 +1,26 @@
+{
+ "seed": 2027,
+ "photos": 200,
+ "cos_median": 0.9999999403953552,
+ "cos_min": 0.9983434677124023,
+ "score_diff_median": 0.0010537488369024572,
+ "score_diff_max": 0.6813167941840526,
+ "sets": 200,
+ "same_cover": 1.0,
+ "worst": [
+  "competition photo id removed",
+  "competition photo id removed",
+  "competition photo id removed"
+ ],
+ "big_photos_12mp": {
+  "cos_min": 0.9998174905776978,
+  "score_diff_max": 0.13472756312507528
+ },
+ "model_sha256": "d6c3f7192321fe1e98fd8c906cb401149c7323514a3e030304d8f6bf43fe04b8",
+ "pass": {
+  "cos_median>=0.999": true,
+  "cos_min>=0.99": true,
+  "score_diff_median<=0.5": true,
+  "same_cover>=0.95": true
+ }
+}

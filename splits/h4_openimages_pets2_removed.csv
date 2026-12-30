@@ -1,0 +1,64 @@
+id,row,split,category,role,reason,note
+498fa1325fb0dd91,42,validation,dog,dev,불확실,흰 늑대인지 개인지 알 수 없음
+fc25a63f964dd40c,144,validation,dog,dev,실제 개·고양이가 안 보임,털 뭉치
+00358e88c4d3c953,150,validation,dog,fit,실제 개·고양이가 안 보임,아프리카들개
+0f7e9b628fbb6033,191,validation,dog,fit,불확실,야생 개인지 알 수 없음
+19d768a4a42efd60,210,validation,dog,fit,실제 개·고양이가 안 보임,여우
+1dc9a4d983024705,215,validation,dog,fit,실제 개·고양이가 안 보임,여우
+3aa8017a5bab2360,259,validation,dog,fit,실제 개·고양이가 안 보임,여우
+553f5edfbf2780df,305,validation,dog,fit,실제 개·고양이가 안 보임,여우
+58b8aa3348f819af,310,validation,dog,fit,불확실,장식 뒤로 털만 보임
+650a5da733ff17fe,334,validation,dog,fit,실제 개·고양이가 안 보임,아프리카들개
+6525d80c32c15d54,337,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+6deec864966704da,348,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+725c0e19be06f381,359,validation,dog,fit,실제 개·고양이가 안 보임,그림
+7c07ab28c9f59981,370,validation,dog,fit,실제 개·고양이가 안 보임,아프리카들개
+823a5271f8aec09b,386,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+83a095b4156a1d72,389,validation,dog,fit,실제 개·고양이가 안 보임,인형
+9c734e3459c14801,436,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+9ce3c9f9c135baac,439,validation,dog,fit,실제 개·고양이가 안 보임,조각·장식물
+b4495892e47757be,482,validation,dog,fit,실제 개·고양이가 안 보임,인형
+c430f0cc70bde512,502,validation,dog,fit,실제 개·고양이가 안 보임,여우
+cf78e8f8f18d235f,517,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+d63ab599cc1846b7,524,validation,dog,fit,실제 개·고양이가 안 보임,조각·장식물
+e1311700bf865c2a,543,validation,dog,fit,실제 개·고양이가 안 보임,조각·장식물
+e4001ec52daa1e10,547,validation,dog,fit,불확실,그림처럼 가공한 사진
+e5b2f74566fa06c4,554,validation,dog,fit,실제 개·고양이가 안 보임,늑대(야생종)
+5f023c2df96a9af4,623,validation,cat,dev,실제 개·고양이가 안 보임,야생 고양잇과
+7f6c64002d116a17,634,validation,cat,dev,실제 개·고양이가 안 보임,토끼
+8de196a07bd2229c,642,validation,cat,dev,실제 개·고양이가 안 보임,야생 고양잇과
+9939125243d0b088,650,validation,cat,dev,실제 개·고양이가 안 보임,야생 고양잇과
+b716a4b6e3e4da41,660,validation,cat,dev,실제 개·고양이가 안 보임,가면
+cc2a3e52994f7b80,665,validation,cat,dev,실제 개·고양이가 안 보임,야생 고양잇과
+05798ca4c1946ae1,679,validation,cat,fit,실제 개·고양이가 안 보임,페럿
+16afa69948a220ff,689,validation,cat,fit,실제 개·고양이가 안 보임,조각·장식물
+414418e52ae4dcc7,704,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+4615c0c9192d1f4f,707,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+4e7b44f46cd2562a,714,validation,cat,fit,실제 개·고양이가 안 보임,문신
+57addecba478c684,721,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+61b0d3b5611efb84,726,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+8a91814cf0657676,747,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+d9d84574f09c459c,779,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+dee90dcbc14aacbf,781,validation,cat,fit,실제 개·고양이가 안 보임,화면 갈무리
+e9177a752cf984e1,786,validation,cat,fit,실제 개·고양이가 안 보임,야생 고양잇과
+2b525bbb35416883,817,test,dog,test,실제 개·고양이가 안 보임,그림
+47257c0cce30bcbc,835,test,dog,test,불확실,글자를 넣은 카드
+52d8ed5d34c0bcfd,842,test,dog,test,실제 개·고양이가 안 보임,망아지
+55e132adad8618c8,845,test,dog,test,실제 개·고양이가 안 보임,딩고(야생)
+b7060ebd9b20c8de,897,test,dog,test,실제 개·고양이가 안 보임,지게차와 탱크
+bb1820b6a0a7abbe,900,test,dog,test,실제 개·고양이가 안 보임,쿠션 무늬
+d8b00c4fb1ec5c9f,919,test,dog,test,실제 개·고양이가 안 보임,늑대(야생종)
+e1c47b91ad6ce093,924,test,dog,test,실제 개·고양이가 안 보임,아프리카들개
+066af2f8fe78235f,950,test,cat,test,실제 개·고양이가 안 보임,조각·장식물
+12fa64f36ad08c5b,966,test,cat,test,실제 개·고양이가 안 보임,책 표지
+30d02d2abb291244,986,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+720d627bc86e7d74,1019,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+8ec885839b19ffa0,1034,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+a910f67698edcb29,1050,test,cat,test,실제 개·고양이가 안 보임,그림
+b3ace0bde1e54f25,1058,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+b8e85723d8ff15e1,1060,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+cb123121de0f76e3,1069,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+d428059f03412517,1074,test,cat,test,불확실,야생종인지 알 수 없음
+e0a3c3242e64f309,1079,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+e75817d785c5ec44,1083,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과
+f428391cdb89f021,1092,test,cat,test,실제 개·고양이가 안 보임,야생 고양잇과

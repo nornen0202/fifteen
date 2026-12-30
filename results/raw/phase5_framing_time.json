@@ -1,0 +1,20 @@
+{
+ "note": "Chrome 프로세스 전체를 늦춘 데스크톱. 휴대폰 값이 아니다. windows_ms는 창 3개를 자르고 추론하는 시간, photo_ms는 앱이 사진 한 장을 읽고 점검하는 시간(개발 사진 11장의 중앙값, 첫 장은 뺌)",
+ "rows": [
+  {
+   "throttle": 1,
+   "windows_ms": 78,
+   "photo_ms": 45
+  },
+  {
+   "throttle": 4,
+   "windows_ms": 368,
+   "photo_ms": 214
+  },
+  {
+   "throttle": 6,
+   "windows_ms": 543,
+   "photo_ms": 317
+  }
+ ]
+}

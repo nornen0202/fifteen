@@ -1,0 +1,135 @@
+{
+ "license": "CC BY 2.0",
+ "license_url": "https://creativecommons.org/licenses/by/2.0/",
+ "oyen": [
+  {
+   "file": "oyen-1.jpg",
+   "width": 1024,
+   "height": 685,
+   "id": "7442c07895cabc58",
+   "title": "Gillie in the kitchen",
+   "author": "Dwight Sipler",
+   "author_url": "https://www.flickr.com/people/photofarmer/",
+   "source": "https://www.flickr.com/photos/photofarmer/445482938"
+  },
+  {
+   "file": "oyen-2.jpg",
+   "width": 1024,
+   "height": 682,
+   "id": "02bbe2d96610e514",
+   "title": "Gillie resting",
+   "author": "Dwight Sipler",
+   "author_url": "https://www.flickr.com/people/photofarmer/",
+   "source": "https://www.flickr.com/photos/photofarmer/2550675385"
+  },
+  {
+   "file": "oyen-3.jpg",
+   "width": 1024,
+   "height": 947,
+   "id": "1623f91d2675862d",
+   "title": "Gillie on porch",
+   "author": "Dwight Sipler",
+   "author_url": "https://www.flickr.com/people/photofarmer/",
+   "source": "https://www.flickr.com/photos/photofarmer/366251850"
+  },
+  {
+   "file": "oyen-4.jpg",
+   "width": 866,
+   "height": 1024,
+   "id": "018bafef4b3ca0c6",
+   "title": "Gillie enjoying his nap",
+   "author": "Dwight Sipler",
+   "author_url": "https://www.flickr.com/people/photofarmer/",
+   "source": "https://www.flickr.com/photos/photofarmer/1934140391"
+  },
+  {
+   "file": "oyen-5.jpg",
+   "width": 1024,
+   "height": 685,
+   "id": "accdf5ae85130d68",
+   "title": "Gillie on the greenhouse",
+   "author": "Dwight Sipler",
+   "author_url": "https://www.flickr.com/people/photofarmer/",
+   "source": "https://www.flickr.com/photos/photofarmer/485186904"
+  }
+ ],
+ "kopi": [
+  {
+   "file": "kopi-1.jpg",
+   "width": 1024,
+   "height": 1024,
+   "id": "e137ac73004946f1",
+   "title": "Cairo @ 1st & St. Chas",
+   "author": "Derek Bridges",
+   "author_url": "https://www.flickr.com/people/derek_b/",
+   "source": "https://www.flickr.com/photos/derek_b/4691623913/"
+  },
+  {
+   "file": "kopi-2.jpg",
+   "width": 768,
+   "height": 1024,
+   "id": "cff147a12d6e8adf",
+   "title": "Cairo",
+   "author": "Derek Bridges",
+   "author_url": "https://www.flickr.com/people/derek_b/",
+   "source": "https://www.flickr.com/photos/derek_b/4755058686"
+  },
+  {
+   "file": "kopi-3.jpg",
+   "width": 1024,
+   "height": 683,
+   "id": "39364dd542014cfa",
+   "title": "Cairo_1",
+   "author": "Derek Bridges",
+   "author_url": "https://www.flickr.com/people/derek_b/",
+   "source": "https://www.flickr.com/photos/derek_b/4414041972"
+  },
+  {
+   "file": "kopi-4.jpg",
+   "width": 1024,
+   "height": 683,
+   "id": "813f57acedde07d1",
+   "title": "Cairo_5",
+   "author": "Derek Bridges",
+   "author_url": "https://www.flickr.com/people/derek_b/",
+   "source": "https://www.flickr.com/photos/derek_b/5275985262/"
+  }
+ ],
+ "kelabu": [
+  {
+   "id": "d586d74b050c236a",
+   "title": "Misty",
+   "author": "Brett Jordan",
+   "author_url": "https://www.flickr.com/people/x1brett/",
+   "source": "https://www.flickr.com/photos/x1brett/11650402635"
+  },
+  {
+   "id": "059e08aa861d02bf",
+   "title": "Misty",
+   "author": "Brett Jordan",
+   "author_url": "https://www.flickr.com/people/x1brett/",
+   "source": "https://www.flickr.com/photos/x1brett/15953442337"
+  },
+  {
+   "id": "fb9d87619eab8517",
+   "title": "Misty",
+   "author": "Brett Jordan",
+   "author_url": "https://www.flickr.com/people/x1brett/",
+   "source": "https://www.flickr.com/photos/x1brett/11629432155"
+  },
+  {
+   "id": "d34f40c01043edcc",
+   "title": "Misty",
+   "author": "Brett Jordan",
+   "author_url": "https://www.flickr.com/people/x1brett/",
+   "source": "https://www.flickr.com/photos/x1brett/11650771404"
+  },
+  {
+   "id": "e8ef204eb1271857",
+   "title": "Misty",
+   "author": "Brett Jordan",
+   "author_url": "https://www.flickr.com/people/x1brett/",
+   "source": "https://www.flickr.com/photos/x1brett/16138449762"
+  }
+ ]
+}

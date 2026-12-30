@@ -1,0 +1,49 @@
+{
+ "photos": 200,
+ "files": 400,
+ "originals": {
+  "trimmed_python": 7,
+  "trimmed_browser": 7,
+  "same_box": 200,
+  "off_by_more_than_1": 0,
+  "cos_median": 1.0,
+  "cos_min": 0.9999999403953552
+ },
+ "screenshots": {
+  "trimmed_python": 200,
+  "trimmed_browser": 200,
+  "same_box": 189,
+  "off_by_more_than_1": 0,
+  "cos_median": 0.9999037384986877,
+  "cos_min": 0.9607789516448975
+ },
+ "bad": {
+  "competition photo id removed 1-shot": [
+   1,
+   0.9724
+  ],
+  "competition photo id removed 2-shot": [
+   1,
+   0.9819
+  ],
+  "competition photo id removed 3-shot": [
+   1,
+   0.9895
+  ],
+  "competition photo id removed 4-shot": [
+   1,
+   0.9608
+  ],
+  "competition photo id removed 5-shot": [
+   1,
+   0.9704
+  ]
+ },
+ "screenshot_verdict": {
+  "n": 200,
+  "same": 200,
+  "found_python": 199,
+  "found_browser": 199
+ },
+ "pass": false
+}

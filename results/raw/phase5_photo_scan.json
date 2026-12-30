@@ -1,0 +1,22 @@
+{
+ "what": "만들기에서 사진의 표식을 끝까지 훑는 시간(ms). rules.js의 jpegSize와 similar.wat의 marker",
+ "date": "2026-12-29",
+ "where": "이 PC의 workerd(miniflare). 배포한 서버에서는 따로 재지 않았다",
+ "how": "app/tests/scan_cost.mjs를 세 번. 사진 5장 1,038,096바이트를 훑는 요청의 시간에서 아무것도 훑지 않는 요청의 시간을 뺐다. 한 번에 서버를 열 번 새로 켠다",
+ "limit_ms_mean": 0.5,
+ "runs": {
+  "first_call_after_start_mean": [
+   0.77,
+   0.62,
+   0.35
+  ],
+  "next_ten_calls_mean": [
+   0.43,
+   0.18,
+   0.06
+  ]
+ },
+ "warmed_up": 0.1,
+ "noise": "아무것도 훑지 않는 요청끼리 견주어도 -0.2~-0.1ms가 나온다",
+ "note": "막 켠 뒤의 첫 번째만 평균 0.58ms로 0.5ms를 조금 넘는다. 그 뒤의 요청까지 합친 평균은 0.5ms 아래다"
+}

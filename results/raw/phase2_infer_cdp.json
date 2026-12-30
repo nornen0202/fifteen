@@ -1,0 +1,1247 @@
+{
+ "cmd": "node spikes/infer/measure.mjs --artifacts <폴더> --out results/raw/phase2_infer_cdp.json --models d1/mobilenetv3_small_d1_proj.w16,d1/mobilenetv3_small_d1_pool.w16,efficientnet_lite0.w16,d1/mobilenetv4_conv_small_d1_proj.w16,d1/mobilenetv4_conv_small_d1_pool.w16 --throttle 1,4,6",
+ "mode": "cdp",
+ "started": "2026-12-27T07:22:38.121Z",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 42,
+    "freeMemMB": 1951
+   },
+   "calibration": {
+    "mainMs": 61.6,
+    "workerMs": 62.1
+   },
+   "model": "d1/mobilenetv3_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 4171080,
+   "fetchMs": 145.8,
+   "createMs": 351.2,
+   "firstRunMs": 24.8,
+   "firstLoadMs": 521.8,
+   "medianMs": 8.8,
+   "meanMs": 8.9,
+   "p95Ms": 10.2,
+   "minMs": 8.2,
+   "runs": 30,
+   "preprocessMedianMs": 65.4,
+   "pageMemoryBytes": 36798789,
+   "featureHead": [
+    -0.0736,
+    -0.0086,
+    -0.0335,
+    -0.047
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 27,
+    "freeMemMB": 2288
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 1926,
+    "meanCpuPct": 38
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "host": {
+    "cpuBusyPct": 68,
+    "freeMemMB": 1508
+   },
+   "calibration": {
+    "mainMs": 279.6,
+    "workerMs": 64.8
+   },
+   "model": "d1/mobilenetv3_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 4171080,
+   "fetchMs": 75.1,
+   "createMs": 1877.9,
+   "firstRunMs": 122.9,
+   "firstLoadMs": 2075.9,
+   "medianMs": 53.1,
+   "meanMs": 53.3,
+   "p95Ms": 63.2,
+   "minMs": 46.8,
+   "runs": 30,
+   "preprocessMedianMs": 103.3,
+   "pageMemoryBytes": 36798789,
+   "featureHead": [
+    -0.0736,
+    -0.0086,
+    -0.0335,
+    -0.047
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 26,
+    "freeMemMB": 2076
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 4,
+    "minFreeMB": 1338,
+    "meanCpuPct": 64
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "host": {
+    "cpuBusyPct": 33,
+    "freeMemMB": 1758
+   },
+   "calibration": {
+    "mainMs": 407.9,
+    "workerMs": 60.7
+   },
+   "model": "d1/mobilenetv3_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 4171080,
+   "fetchMs": 117.3,
+   "createMs": 2235.8,
+   "firstRunMs": 174,
+   "firstLoadMs": 2527.1,
+   "medianMs": 84.2,
+   "meanMs": 85.6,
+   "p95Ms": 107.9,
+   "minMs": 63.9,
+   "runs": 30,
+   "preprocessMedianMs": 108.6,
+   "pageMemoryBytes": 36798669,
+   "featureHead": [
+    -0.0736,
+    -0.0086,
+    -0.0335,
+    -0.047
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 70,
+    "freeMemMB": 1189
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 1255,
+    "meanCpuPct": 44
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 73,
+    "freeMemMB": 1790
+   },
+   "calibration": {
+    "mainMs": 62.5,
+    "workerMs": 61.7
+   },
+   "model": "d1/mobilenetv3_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 3327464,
+   "fetchMs": 113,
+   "createMs": 381,
+   "firstRunMs": 27.7,
+   "firstLoadMs": 521.7,
+   "medianMs": 9.2,
+   "meanMs": 9.3,
+   "p95Ms": 10.4,
+   "minMs": 8.1,
+   "runs": 30,
+   "preprocessMedianMs": 71,
+   "pageMemoryBytes": 35949973,
+   "featureHead": [
+    -0.3724,
+    -0.3529,
+    -0.1857,
+    -0.3667
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 43,
+    "freeMemMB": 2183
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 1678,
+    "meanCpuPct": 73
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "host": {
+    "cpuBusyPct": 57,
+    "freeMemMB": 2164
+   },
+   "calibration": {
+    "mainMs": 269.4,
+    "workerMs": 61.8
+   },
+   "model": "d1/mobilenetv3_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 3327464,
+   "fetchMs": 52.7,
+   "createMs": 1460.4,
+   "firstRunMs": 97.2,
+   "firstLoadMs": 1610.3,
+   "medianMs": 44.4,
+   "meanMs": 44.5,
+   "p95Ms": 52.1,
+   "minMs": 38.5,
+   "runs": 30,
+   "preprocessMedianMs": 110.4,
+   "pageMemoryBytes": 35950453,
+   "featureHead": [
+    -0.3724,
+    -0.3529,
+    -0.1857,
+    -0.3667
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 29,
+    "freeMemMB": 2818
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 2108,
+    "meanCpuPct": 56
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "host": {
+    "cpuBusyPct": 74,
+    "freeMemMB": 2528
+   },
+   "calibration": {
+    "mainMs": 423.8,
+    "workerMs": 66
+   },
+   "model": "d1/mobilenetv3_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 3327464,
+   "fetchMs": 125,
+   "createMs": 2681.7,
+   "firstRunMs": 193.9,
+   "firstLoadMs": 3000.6,
+   "medianMs": 82.4,
+   "meanMs": 83,
+   "p95Ms": 103.5,
+   "minMs": 65.8,
+   "runs": 30,
+   "preprocessMedianMs": 110.4,
+   "pageMemoryBytes": 35950025,
+   "featureHead": [
+    -0.3724,
+    -0.3529,
+    -0.1857,
+    -0.3667
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 21,
+    "freeMemMB": 2927
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 1937,
+    "meanCpuPct": 51
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 37,
+    "freeMemMB": 3075
+   },
+   "calibration": {
+    "mainMs": 62.1,
+    "workerMs": 63.3
+   },
+   "model": "efficientnet_lite0.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6944316,
+   "fetchMs": 212.7,
+   "createMs": 276.2,
+   "firstRunMs": 57.6,
+   "firstLoadMs": 546.5,
+   "medianMs": 43.7,
+   "meanMs": 43.9,
+   "p95Ms": 49.7,
+   "minMs": 38.8,
+   "runs": 30,
+   "preprocessMedianMs": 64.2,
+   "pageMemoryBytes": 52404343,
+   "featureHead": [
+    0,
+    0,
+    0.7548,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 40,
+    "freeMemMB": 2533
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 4,
+    "minFreeMB": 2419,
+    "meanCpuPct": 61
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "host": {
+    "cpuBusyPct": 48,
+    "freeMemMB": 2756
+   },
+   "calibration": {
+    "mainMs": 273.9,
+    "workerMs": 61.3
+   },
+   "model": "efficientnet_lite0.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6944316,
+   "fetchMs": 86.1,
+   "createMs": 1218.1,
+   "firstRunMs": 251.4,
+   "firstLoadMs": 1555.6,
+   "medianMs": 180.9,
+   "meanMs": 186.7,
+   "p95Ms": 219.8,
+   "minMs": 165.4,
+   "runs": 30,
+   "preprocessMedianMs": 95.3,
+   "pageMemoryBytes": 52404283,
+   "featureHead": [
+    0,
+    0,
+    0.7548,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 33,
+    "freeMemMB": 2854
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 2407,
+    "meanCpuPct": 47
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "host": {
+    "cpuBusyPct": 57,
+    "freeMemMB": 2646
+   },
+   "calibration": {
+    "mainMs": 402,
+    "workerMs": 61.7
+   },
+   "model": "efficientnet_lite0.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6944316,
+   "fetchMs": 115.9,
+   "createMs": 2125.1,
+   "firstRunMs": 435.1,
+   "firstLoadMs": 2676.1,
+   "medianMs": 305.6,
+   "meanMs": 316.5,
+   "p95Ms": 415.7,
+   "minMs": 265.4,
+   "runs": 30,
+   "preprocessMedianMs": 123.7,
+   "pageMemoryBytes": 52404239,
+   "featureHead": [
+    0,
+    0,
+    0.7548,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 59,
+    "freeMemMB": 2149
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 7,
+    "minFreeMB": 2298,
+    "meanCpuPct": 52
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 79,
+    "freeMemMB": 2348
+   },
+   "calibration": {
+    "mainMs": 64.5,
+    "workerMs": 64.1
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6241644,
+   "fetchMs": 193.2,
+   "createMs": 315.3,
+   "firstRunMs": 47.8,
+   "firstLoadMs": 556.3,
+   "medianMs": 16.9,
+   "meanMs": 17.2,
+   "p95Ms": 20.1,
+   "minMs": 15,
+   "runs": 30,
+   "preprocessMedianMs": 93.9,
+   "pageMemoryBytes": 51713576,
+   "featureHead": [
+    -0.0431,
+    0.0188,
+    -0.0117,
+    -0.0184
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 51,
+    "freeMemMB": 2560
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 2111,
+    "meanCpuPct": 65
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "host": {
+    "cpuBusyPct": 50,
+    "freeMemMB": 2701
+   },
+   "calibration": {
+    "mainMs": 263.9,
+    "workerMs": 60.6
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6241644,
+   "fetchMs": 67.4,
+   "createMs": 1295.9,
+   "firstRunMs": 122.1,
+   "firstLoadMs": 1485.5,
+   "medianMs": 78.4,
+   "meanMs": 79.7,
+   "p95Ms": 93.1,
+   "minMs": 68.2,
+   "runs": 30,
+   "preprocessMedianMs": 96.8,
+   "pageMemoryBytes": 51705150,
+   "featureHead": [
+    -0.0431,
+    0.0188,
+    -0.0117,
+    -0.0184
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 58,
+    "freeMemMB": 2391
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 4,
+    "minFreeMB": 2429,
+    "meanCpuPct": 48
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "host": {
+    "cpuBusyPct": 47,
+    "freeMemMB": 2371
+   },
+   "calibration": {
+    "mainMs": 405.1,
+    "workerMs": 62.3
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_proj.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 6241644,
+   "fetchMs": 123.4,
+   "createMs": 2516.8,
+   "firstRunMs": 219,
+   "firstLoadMs": 2859.3,
+   "medianMs": 161.2,
+   "meanMs": 155.4,
+   "p95Ms": 190.7,
+   "minMs": 115.9,
+   "runs": 30,
+   "preprocessMedianMs": 112.7,
+   "pageMemoryBytes": 51705166,
+   "featureHead": [
+    -0.0431,
+    0.0188,
+    -0.0117,
+    -0.0184
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 17,
+    "freeMemMB": 2259
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 1784,
+    "meanCpuPct": 58
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 43,
+    "freeMemMB": 2147
+   },
+   "calibration": {
+    "mainMs": 61.6,
+    "workerMs": 62.3
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 5211699,
+   "fetchMs": 170.7,
+   "createMs": 281.8,
+   "firstRunMs": 37.3,
+   "firstLoadMs": 489.8,
+   "medianMs": 19,
+   "meanMs": 19.3,
+   "p95Ms": 23.5,
+   "minMs": 15.5,
+   "runs": 30,
+   "preprocessMedianMs": 64.1,
+   "pageMemoryBytes": 43657609,
+   "featureHead": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 28,
+    "freeMemMB": 2191
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 1863,
+    "meanCpuPct": 43
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "host": {
+    "cpuBusyPct": 40,
+    "freeMemMB": 2258
+   },
+   "calibration": {
+    "mainMs": 321.1,
+    "workerMs": 78
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 5211699,
+   "fetchMs": 97.8,
+   "createMs": 1857.3,
+   "firstRunMs": 210.7,
+   "firstLoadMs": 2165.8,
+   "medianMs": 86.5,
+   "meanMs": 89.6,
+   "p95Ms": 116.4,
+   "minMs": 73.6,
+   "runs": 30,
+   "preprocessMedianMs": 132.8,
+   "pageMemoryBytes": 43657385,
+   "featureHead": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 60,
+    "freeMemMB": 869
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 5,
+    "minFreeMB": 1656,
+    "meanCpuPct": 60
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "host": {
+    "cpuBusyPct": 100,
+    "freeMemMB": 580
+   },
+   "calibration": {
+    "mainMs": 232.3,
+    "workerMs": 126.1
+   },
+   "model": "d1/mobilenetv4_conv_small_d1_pool.w16",
+   "ep": "wasm1",
+   "preprocess": "full224",
+   "threads": 1,
+   "bytes": 5211699,
+   "fetchMs": 650.4,
+   "createMs": 2989.5,
+   "firstRunMs": 203,
+   "firstLoadMs": 3842.9,
+   "medianMs": 116.9,
+   "meanMs": 123.7,
+   "p95Ms": 175.5,
+   "minMs": 59.2,
+   "runs": 30,
+   "preprocessMedianMs": 162.5,
+   "pageMemoryBytes": 43655761,
+   "featureHead": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hostAfter": {
+    "cpuBusyPct": 78,
+    "freeMemMB": 1249
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 6,
+    "minFreeMB": 399,
+    "meanCpuPct": 99
+   },
+   "lowMemory": false
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "env": {
+  "time": "2026-12-27T07:28:13.464Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hints": {
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "159"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "159.0.8154.113"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159.0.8154.113"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0"
+  },
+  "cores": 12,
+  "deviceMemoryGB": 16,
+  "secureContext": true,
+  "crossOriginIsolated": true,
+  "webgpu": true,
+  "webcodecs": true
+ },
+ "load": {
+  "everyS": 5,
+  "lowMemoryMB": 300,
+  "samples": 102,
+  "minFreeMB": 399,
+  "meanCpuPct": 55,
+  "series": [
+   [
+    0,
+    2134,
+    null
+   ],
+   [
+    5,
+    1959,
+    52
+   ],
+   [
+    6,
+    1926,
+    42
+   ],
+   [
+    10,
+    2058,
+    47
+   ],
+   [
+    11,
+    2331,
+    25
+   ],
+   [
+    15,
+    2338,
+    20
+   ],
+   [
+    20,
+    2119,
+    51
+   ],
+   [
+    23,
+    1498,
+    67
+   ],
+   [
+    25,
+    1338,
+    77
+   ],
+   [
+    30,
+    1693,
+    67
+   ],
+   [
+    35,
+    1654,
+    45
+   ],
+   [
+    35,
+    1672,
+    66
+   ],
+   [
+    40,
+    2076,
+    33
+   ],
+   [
+    45,
+    1835,
+    40
+   ],
+   [
+    47,
+    1716,
+    22
+   ],
+   [
+    50,
+    1460,
+    43
+   ],
+   [
+    55,
+    1293,
+    43
+   ],
+   [
+    60,
+    1255,
+    46
+   ],
+   [
+    63,
+    1306,
+    64
+   ],
+   [
+    65,
+    1156,
+    60
+   ],
+   [
+    71,
+    945,
+    63
+   ],
+   [
+    75,
+    1678,
+    77
+   ],
+   [
+    76,
+    1883,
+    95
+   ],
+   [
+    79,
+    2487,
+    48
+   ],
+   [
+    81,
+    2417,
+    45
+   ],
+   [
+    86,
+    2092,
+    45
+   ],
+   [
+    90,
+    2131,
+    51
+   ],
+   [
+    91,
+    2108,
+    84
+   ],
+   [
+    96,
+    2201,
+    63
+   ],
+   [
+    101,
+    2541,
+    38
+   ],
+   [
+    102,
+    3016,
+    42
+   ],
+   [
+    106,
+    2861,
+    29
+   ],
+   [
+    111,
+    2614,
+    49
+   ],
+   [
+    113,
+    2488,
+    66
+   ],
+   [
+    116,
+    2330,
+    56
+   ],
+   [
+    121,
+    1937,
+    58
+   ],
+   [
+    126,
+    2152,
+    45
+   ],
+   [
+    129,
+    2361,
+    30
+   ],
+   [
+    131,
+    2310,
+    33
+   ],
+   [
+    136,
+    2798,
+    27
+   ],
+   [
+    141,
+    3030,
+    36
+   ],
+   [
+    141,
+    3015,
+    89
+   ],
+   [
+    146,
+    2419,
+    68
+   ],
+   [
+    147,
+    2601,
+    50
+   ],
+   [
+    151,
+    2716,
+    38
+   ],
+   [
+    156,
+    2484,
+    54
+   ],
+   [
+    158,
+    2757,
+    40
+   ],
+   [
+    161,
+    2505,
+    60
+   ],
+   [
+    166,
+    2407,
+    45
+   ],
+   [
+    171,
+    2637,
+    34
+   ],
+   [
+    174,
+    2539,
+    57
+   ],
+   [
+    176,
+    2502,
+    43
+   ],
+   [
+    181,
+    2742,
+    35
+   ],
+   [
+    185,
+    2855,
+    51
+   ],
+   [
+    186,
+    2808,
+    71
+   ],
+   [
+    191,
+    2682,
+    55
+   ],
+   [
+    196,
+    2607,
+    44
+   ],
+   [
+    201,
+    2515,
+    36
+   ],
+   [
+    206,
+    2298,
+    60
+   ],
+   [
+    210,
+    2602,
+    49
+   ],
+   [
+    211,
+    2543,
+    42
+   ],
+   [
+    216,
+    2494,
+    64
+   ],
+   [
+    221,
+    2365,
+    74
+   ],
+   [
+    221,
+    2305,
+    71
+   ],
+   [
+    226,
+    2111,
+    61
+   ],
+   [
+    226,
+    2504,
+    64
+   ],
+   [
+    231,
+    2479,
+    38
+   ],
+   [
+    236,
+    2488,
+    52
+   ],
+   [
+    238,
+    2708,
+    42
+   ],
+   [
+    241,
+    2682,
+    45
+   ],
+   [
+    246,
+    2547,
+    50
+   ],
+   [
+    251,
+    2429,
+    54
+   ],
+   [
+    251,
+    2324,
+    98
+   ],
+   [
+    256,
+    2391,
+    62
+   ],
+   [
+    261,
+    2365,
+    52
+   ],
+   [
+    262,
+    2396,
+    32
+   ],
+   [
+    266,
+    1957,
+    86
+   ],
+   [
+    271,
+    1784,
+    55
+   ],
+   [
+    276,
+    1794,
+    62
+   ],
+   [
+    281,
+    2094,
+    56
+   ],
+   [
+    281,
+    2076,
+    25
+   ],
+   [
+    286,
+    2250,
+    18
+   ],
+   [
+    291,
+    2132,
+    43
+   ],
+   [
+    292,
+    2150,
+    30
+   ],
+   [
+    296,
+    1863,
+    52
+   ],
+   [
+    297,
+    2179,
+    47
+   ],
+   [
+    301,
+    2236,
+    26
+   ],
+   [
+    306,
+    2126,
+    43
+   ],
+   [
+    309,
+    2332,
+    38
+   ],
+   [
+    311,
+    1992,
+    68
+   ],
+   [
+    316,
+    1656,
+    88
+   ],
+   [
+    321,
+    1671,
+    48
+   ],
+   [
+    322,
+    1906,
+    56
+   ],
+   [
+    326,
+    983,
+    57
+   ],
+   [
+    332,
+    742,
+    95
+   ],
+   [
+    335,
+    689,
+    100
+   ],
+   [
+    337,
+    616,
+    100
+   ],
+   [
+    342,
+    399,
+    100
+   ],
+   [
+    347,
+    995,
+    98
+   ],
+   [
+    352,
+    1075,
+    98
+   ],
+   [
+    354,
+    1507,
+    100
+   ],
+   [
+    357,
+    1507,
+    84
+   ]
+  ]
+ }
+}

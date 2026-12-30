@@ -1,0 +1,244 @@
+{
+ "note": "예측이 아니라 고정한 가정으로 한 계산. 서버 사용량은 에뮬레이터 실측이고 플랫폼 실측이 아니다",
+ "assumptions": "src/phase4/assumptions.json",
+ "per_active_users": 1000,
+ "scenarios": {
+  "low": {
+   "visitor_gifts": 2.8,
+   "pet_gifts": 1.4,
+   "gifts": 4.2,
+   "paid_rm": 42.0,
+   "fees_rm": 5.25,
+   "shelter_rm": 36.75,
+   "gifts_90pct": [
+    1,
+    8
+   ],
+   "no_gift_probability": 0.0149956,
+   "if_sponsor_max_extra_rm": 42.0
+  },
+  "base": {
+   "visitor_gifts": 5.6,
+   "pet_gifts": 2.8,
+   "gifts": 8.4,
+   "paid_rm": 210.0,
+   "fees_rm": 3.15,
+   "shelter_rm": 206.85,
+   "gifts_90pct": [
+    4,
+    13
+   ],
+   "no_gift_probability": 0.000224867,
+   "if_sponsor_max_extra_rm": 210.0
+  },
+  "high": {
+   "visitor_gifts": 11.2,
+   "pet_gifts": 5.6,
+   "gifts": 16.8,
+   "paid_rm": 840.0,
+   "fees_rm": 12.6,
+   "shelter_rm": 827.4,
+   "gifts_90pct": [
+    10,
+    24
+   ],
+   "no_gift_probability": 5.05653e-08,
+   "if_sponsor_max_extra_rm": 840.0
+  }
+ },
+ "sensitivity_base_shelter_rm": {
+  "visitor_rate": {
+   "low": 137.9,
+   "high": 344.75
+  },
+  "pet_rate": {
+   "low": 172.375,
+   "high": 275.8
+  },
+  "gift_rm": {
+   "low": 82.74,
+   "high": 413.7
+  },
+  "method": {
+   "low": 199.5,
+   "high": 206.85
+  },
+  "mix": {
+   "low": 197.0,
+   "high": 221.625,
+   "low_is": "more_visitors",
+   "high_is": "fewer_visitors"
+  }
+ },
+ "sensitivity_spread_rm": {
+  "visitor_rate": 206.85,
+  "pet_rate": 103.425,
+  "gift_rm": 330.96,
+  "method": 7.35,
+  "mix": 24.625
+ },
+ "largest_swing": "gift_rm",
+ "free_plan": {
+  "month_1": {
+   "share_at_1000": {
+    "requests": 0.0024008,
+    "d1_rows_read": 0.000733107,
+    "d1_rows_written": 0.0002112,
+    "kv_reads": 0.00102667,
+    "kv_writes": 0.002,
+    "kv_bytes": 0.0349576,
+    "d1_bytes": 0.004653
+   },
+   "active_users_when_full": {
+    "requests": 416527,
+    "d1_rows_read": 53969,
+    "d1_rows_written": 4734848,
+    "kv_reads": 974025,
+    "kv_writes": 499999,
+    "kv_bytes": 28606,
+    "d1_bytes": 214915
+   },
+   "first_full": "kv_bytes"
+  },
+  "month_12": {
+   "share_at_1000": {
+    "requests": 0.0024008,
+    "d1_rows_read": 0.00535311,
+    "d1_rows_written": 0.0002112,
+    "kv_reads": 0.00102667,
+    "kv_writes": 0.002,
+    "kv_bytes": 0.419491,
+    "d1_bytes": 0.055836
+   },
+   "active_users_when_full": {
+    "requests": 416527,
+    "d1_rows_read": 15585,
+    "d1_rows_written": 4734848,
+    "kv_reads": 974025,
+    "kv_writes": 499999,
+    "kv_bytes": 2383,
+    "d1_bytes": 17909
+   },
+   "first_full": "kv_bytes"
+  }
+ },
+ "months_until_1000_users_fill_free_storage": 28.6061,
+ "cost": {
+  "1000_users_month_1": {
+   "fits_free_plan": true,
+   "free_plan_peak_share": 0.0349576,
+   "paid_plan_usd": 5.0,
+   "paid_plan_rm": 25.0,
+   "monthly_use": {
+    "campaigns_kept": 60.0,
+    "requests": 7202.4,
+    "d1_rows_read": 109966.0,
+    "d1_rows_written": 633.6,
+    "kv_reads": 3080.0,
+    "kv_writes": 60.0,
+    "cpu_ms": 38981.76,
+    "kv_bytes": 34957560.0,
+    "d1_bytes": 2326500.0
+   }
+  },
+  "1000_users_month_12": {
+   "fits_free_plan": true,
+   "free_plan_peak_share": 0.419491,
+   "paid_plan_usd": 5.0,
+   "paid_plan_rm": 25.0,
+   "monthly_use": {
+    "campaigns_kept": 720.0,
+    "requests": 7202.4,
+    "d1_rows_read": 802966.0,
+    "d1_rows_written": 633.6,
+    "kv_reads": 3080.0,
+    "kv_writes": 60.0,
+    "cpu_ms": 38981.76,
+    "kv_bytes": 419490720.0,
+    "d1_bytes": 27918000.0
+   }
+  },
+  "10000_users_month_1": {
+   "fits_free_plan": true,
+   "free_plan_peak_share": 0.349576,
+   "paid_plan_usd": 5.0,
+   "paid_plan_rm": 25.0,
+   "monthly_use": {
+    "campaigns_kept": 600.0,
+    "requests": 72024.0,
+    "d1_rows_read": 5632960.0,
+    "d1_rows_written": 6336.0,
+    "kv_reads": 30800.0,
+    "kv_writes": 600.0,
+    "cpu_ms": 389817.6,
+    "kv_bytes": 349575600.0,
+    "d1_bytes": 23265000.0
+   }
+  },
+  "10000_users_month_12": {
+   "fits_free_plan": false,
+   "free_plan_peak_share": 4.1949,
+   "paid_plan_usd": 6.5975,
+   "paid_plan_rm": 32.9873,
+   "monthly_use": {
+    "campaigns_kept": 7200.0,
+    "requests": 72024.0,
+    "d1_rows_read": 62458960.0,
+    "d1_rows_written": 6336.0,
+    "kv_reads": 30800.0,
+    "kv_writes": 600.0,
+    "cpu_ms": 389817.6,
+    "kv_bytes": 4194907200.0,
+    "d1_bytes": 279180000.0
+   }
+  },
+  "100000_users_month_1": {
+   "fits_free_plan": false,
+   "free_plan_peak_share": 3.4958,
+   "paid_plan_usd": 6.2479,
+   "paid_plan_rm": 31.2394,
+   "monthly_use": {
+    "campaigns_kept": 6000.0,
+    "requests": 720240.0,
+    "d1_rows_read": 509926900.0,
+    "d1_rows_written": 63360.0,
+    "kv_reads": 308000.0,
+    "kv_writes": 6000.0,
+    "cpu_ms": 3898176.0,
+    "kv_bytes": 3495756000.0,
+    "d1_bytes": 232650000.0
+   }
+  },
+  "100000_users_month_12": {
+   "fits_free_plan": false,
+   "free_plan_peak_share": 41.9491,
+   "paid_plan_usd": 25.4745,
+   "paid_plan_rm": 127.3727,
+   "monthly_use": {
+    "campaigns_kept": 72000.0,
+    "requests": 720240.0,
+    "d1_rows_read": 6067786900.0,
+    "d1_rows_written": 63360.0,
+    "kv_reads": 308000.0,
+    "kv_writes": 6000.0,
+    "cpu_ms": 3898176.0,
+    "kv_bytes": 41949072000.0,
+    "d1_bytes": 2791800000.0
+   }
+  }
+ },
+ "paid_plan_covered_by": {
+  "plan_rm": 25,
+  "shelter_rm_per_gift": {
+   "low": 8.75,
+   "base": 24.625,
+   "high": 49.25
+  },
+  "gifts_equal_to_plan": {
+   "low": 3,
+   "base": 2,
+   "high": 1
+  },
+  "note": "크기 비교일 뿐이다. Fifteen은 몫을 떼지 않으므로 후원금으로 운영비를 내지 않는다"
+ }
+}

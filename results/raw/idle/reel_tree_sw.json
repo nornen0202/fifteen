@@ -1,0 +1,1275 @@
+{
+ "cmd": "node spikes/reel/measure.mjs --artifacts <폴더> --out results/raw/idle/reel_tree_sw.json --query \"hw=prefer-software\" --throttle 1,4,6 --repeat 3 --mode tree",
+ "mode": "tree",
+ "started": "2026-12-26T07:25:42.714Z",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 24,
+    "freeMemMB": 806
+   },
+   "query": "hw=prefer-software",
+   "repeat": 0,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 58.6,
+    "workerMs": 60.5
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 680.5,
+   "totalMs": 2372.9,
+   "detail": {
+    "drawMs": 151.6,
+    "waitMs": 1511.4,
+    "flushMuxMs": 17.5,
+    "chunks": 450
+   },
+   "bytes": 6525980,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.7
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.5
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 59.8,
+    "workerMs": 57.7
+   },
+   "hostAfter": {
+    "cpuBusyPct": 35,
+    "freeMemMB": 717
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 469,
+    "meanCpuPct": 27
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=10 achieved=4.22x run_slice=3.0ms",
+   "host": {
+    "cpuBusyPct": 35,
+    "freeMemMB": 397
+   },
+   "query": "hw=prefer-software",
+   "repeat": 0,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 243.4,
+    "workerMs": 254.2
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 2876.9,
+   "totalMs": 10960.2,
+   "detail": {
+    "drawMs": 511.7,
+    "waitMs": 7428.9,
+    "flushMuxMs": 92.6,
+    "chunks": 450
+   },
+   "bytes": 6481913,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.7
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.6,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 237.2,
+    "workerMs": 243.6
+   },
+   "hostAfter": {
+    "cpuBusyPct": 20,
+    "freeMemMB": 567
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 7,
+    "minFreeMB": 300,
+    "meanCpuPct": 32
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=11 achieved=6.18x run_slice=3.6ms",
+   "host": {
+    "cpuBusyPct": 40,
+    "freeMemMB": 654
+   },
+   "query": "hw=prefer-software",
+   "repeat": 0,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 351.7,
+    "workerMs": 360.8
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 4104.4,
+   "totalMs": 17309.2,
+   "detail": {
+    "drawMs": 815,
+    "waitMs": 12181.9,
+    "flushMuxMs": 146,
+    "chunks": 450
+   },
+   "bytes": 6487568,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.7
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.5
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.6,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 345,
+    "workerMs": 344.3
+   },
+   "hostAfter": {
+    "cpuBusyPct": 19,
+    "freeMemMB": 1039
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 9,
+    "minFreeMB": 340,
+    "meanCpuPct": 29
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 21,
+    "freeMemMB": 738
+   },
+   "query": "hw=prefer-software",
+   "repeat": 1,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 59.1,
+    "workerMs": 60.1
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 668,
+   "totalMs": 2476.5,
+   "detail": {
+    "drawMs": 166,
+    "waitMs": 1614.6,
+    "flushMuxMs": 18.6,
+    "chunks": 450
+   },
+   "bytes": 6535660,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 61.3,
+    "workerMs": 61.2
+   },
+   "hostAfter": {
+    "cpuBusyPct": 46,
+    "freeMemMB": 535
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 3,
+    "minFreeMB": 277,
+    "meanCpuPct": 35
+   },
+   "lowMemory": true
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=11 achieved=4.24x run_slice=3.1ms",
+   "host": {
+    "cpuBusyPct": 52,
+    "freeMemMB": 516
+   },
+   "query": "hw=prefer-software",
+   "repeat": 1,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 249.5,
+    "workerMs": 252.5
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 3122.3,
+   "totalMs": 12475.9,
+   "detail": {
+    "drawMs": 667.8,
+    "waitMs": 8501.8,
+    "flushMuxMs": 98.8,
+    "chunks": 450
+   },
+   "bytes": 6486948,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.7
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 242.3,
+    "workerMs": 242.3
+   },
+   "hostAfter": {
+    "cpuBusyPct": 23,
+    "freeMemMB": 830
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 8,
+    "minFreeMB": 265,
+    "meanCpuPct": 45
+   },
+   "lowMemory": true
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=10 achieved=6.19x run_slice=3.7ms",
+   "host": {
+    "cpuBusyPct": 46,
+    "freeMemMB": 390
+   },
+   "query": "hw=prefer-software",
+   "repeat": 1,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 364.7,
+    "workerMs": 373.2
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 4593.4,
+   "totalMs": 17924.6,
+   "detail": {
+    "drawMs": 1062.6,
+    "waitMs": 12048.3,
+    "flushMuxMs": 204.1,
+    "chunks": 450
+   },
+   "bytes": 6483032,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 359.7,
+    "workerMs": 355.2
+   },
+   "hostAfter": {
+    "cpuBusyPct": 28,
+    "freeMemMB": 600
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 10,
+    "minFreeMB": 219,
+    "meanCpuPct": 37
+   },
+   "lowMemory": true
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 19,
+    "freeMemMB": 621
+   },
+   "query": "hw=prefer-software",
+   "repeat": 2,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 58.9,
+    "workerMs": 59.8
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 709.1,
+   "totalMs": 2373.9,
+   "detail": {
+    "drawMs": 145.9,
+    "waitMs": 1492.9,
+    "flushMuxMs": 13.5,
+    "chunks": 450
+   },
+   "bytes": 6500309,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.7
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 57.6,
+    "workerMs": 60.2
+   },
+   "hostAfter": {
+    "cpuBusyPct": 15,
+    "freeMemMB": 1005
+   },
+   "ffmpegCores": 0,
+   "disturbed": false,
+   "during": {
+    "samples": 4,
+    "minFreeMB": 547,
+    "meanCpuPct": 33
+   },
+   "lowMemory": false
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=11 achieved=4.24x run_slice=3.2ms",
+   "host": {
+    "cpuBusyPct": 25,
+    "freeMemMB": 749
+   },
+   "query": "hw=prefer-software",
+   "repeat": 2,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 250.6,
+    "workerMs": 247.9
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 3071.3,
+   "totalMs": 11604.8,
+   "detail": {
+    "drawMs": 596.6,
+    "waitMs": 7802.8,
+    "flushMuxMs": 83,
+    "chunks": 450
+   },
+   "bytes": 6547063,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 264.6,
+    "workerMs": 334.6
+   },
+   "hostAfter": {
+    "cpuBusyPct": 80,
+    "freeMemMB": 420
+   },
+   "ffmpegCores": 0,
+   "disturbed": true,
+   "during": {
+    "samples": 8,
+    "minFreeMB": 204,
+    "meanCpuPct": 56
+   },
+   "lowMemory": true
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=11 achieved=6.19x run_slice=4.1ms",
+   "host": {
+    "cpuBusyPct": 54,
+    "freeMemMB": 491
+   },
+   "query": "hw=prefer-software",
+   "repeat": 2,
+   "page": "reel",
+   "calibration": {
+    "mainMs": 373,
+    "workerMs": 430.3
+   },
+   "path": "webcodecs",
+   "forced": false,
+   "webcodecsConfig": {
+    "codec": "avc1.640020",
+    "width": 720,
+    "height": 1280,
+    "framerate": 30,
+    "bitrate": 4000000,
+    "hardwareAcceleration": "prefer-software",
+    "latencyMode": "quality",
+    "avc": {
+     "format": "avc"
+    }
+   },
+   "recorderType": "video/mp4;codecs=avc1.42001f",
+   "loadPhotosMs": 5262.9,
+   "totalMs": 20483.7,
+   "detail": {
+    "drawMs": 931,
+    "waitMs": 13912.9,
+    "flushMuxMs": 248,
+    "chunks": 450
+   },
+   "bytes": 6544396,
+   "type": "video/mp4",
+   "playback": {
+    "width": 720,
+    "height": 1280,
+    "durationS": 15,
+    "frames": [
+     {
+      "n": 10,
+      "meanAbsDiff": 1.8
+     },
+     {
+      "n": 100,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 200,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 300,
+      "meanAbsDiff": 1.4
+     },
+     {
+      "n": 370,
+      "meanAbsDiff": 1.6
+     },
+     {
+      "n": 440,
+      "meanAbsDiff": 1
+     }
+    ],
+    "playedS": 1.5,
+    "ok": true
+   },
+   "calibrationAfter": {
+    "mainMs": 370.7,
+    "workerMs": 415.4
+   },
+   "hostAfter": {
+    "cpuBusyPct": 69,
+    "freeMemMB": 486
+   },
+   "ffmpegCores": 0.35,
+   "disturbed": true,
+   "during": {
+    "samples": 10,
+    "minFreeMB": 103,
+    "meanCpuPct": 63
+   },
+   "lowMemory": true
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "env": {
+  "time": "2026-12-26T07:30:21.120Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hints": {
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "159"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "159.0.8154.113"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159.0.8154.113"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0"
+  },
+  "cores": 12,
+  "deviceMemoryGB": 16,
+  "secureContext": true,
+  "crossOriginIsolated": true,
+  "webgpu": true,
+  "webcodecs": true
+ },
+ "load": {
+  "everyS": 5,
+  "lowMemoryMB": 300,
+  "samples": 83,
+  "minFreeMB": 103,
+  "meanCpuPct": 42,
+  "series": [
+   [
+    0,
+    788,
+    null
+   ],
+   [
+    5,
+    817,
+    35
+   ],
+   [
+    6,
+    800,
+    17
+   ],
+   [
+    10,
+    469,
+    44
+   ],
+   [
+    14,
+    952,
+    21
+   ],
+   [
+    15,
+    945,
+    27
+   ],
+   [
+    20,
+    501,
+    38
+   ],
+   [
+    25,
+    390,
+    51
+   ],
+   [
+    26,
+    422,
+    34
+   ],
+   [
+    30,
+    550,
+    43
+   ],
+   [
+    35,
+    474,
+    33
+   ],
+   [
+    40,
+    385,
+    28
+   ],
+   [
+    45,
+    359,
+    20
+   ],
+   [
+    50,
+    300,
+    20
+   ],
+   [
+    51,
+    737,
+    45
+   ],
+   [
+    55,
+    621,
+    24
+   ],
+   [
+    60,
+    321,
+    46
+   ],
+   [
+    63,
+    662,
+    37
+   ],
+   [
+    65,
+    590,
+    19
+   ],
+   [
+    70,
+    718,
+    19
+   ],
+   [
+    75,
+    598,
+    18
+   ],
+   [
+    80,
+    340,
+    41
+   ],
+   [
+    85,
+    420,
+    43
+   ],
+   [
+    90,
+    507,
+    50
+   ],
+   [
+    95,
+    581,
+    20
+   ],
+   [
+    100,
+    1029,
+    17
+   ],
+   [
+    100,
+    1027,
+    24
+   ],
+   [
+    105,
+    1039,
+    19
+   ],
+   [
+    110,
+    737,
+    39
+   ],
+   [
+    111,
+    732,
+    18
+   ],
+   [
+    115,
+    277,
+    40
+   ],
+   [
+    119,
+    812,
+    48
+   ],
+   [
+    120,
+    621,
+    59
+   ],
+   [
+    125,
+    354,
+    51
+   ],
+   [
+    130,
+    530,
+    49
+   ],
+   [
+    130,
+    530,
+    null
+   ],
+   [
+    135,
+    592,
+    39
+   ],
+   [
+    140,
+    490,
+    47
+   ],
+   [
+    145,
+    394,
+    57
+   ],
+   [
+    150,
+    265,
+    54
+   ],
+   [
+    155,
+    547,
+    33
+   ],
+   [
+    157,
+    941,
+    36
+   ],
+   [
+    161,
+    894,
+    27
+   ],
+   [
+    166,
+    535,
+    39
+   ],
+   [
+    168,
+    488,
+    42
+   ],
+   [
+    171,
+    470,
+    31
+   ],
+   [
+    176,
+    632,
+    29
+   ],
+   [
+    181,
+    704,
+    44
+   ],
+   [
+    186,
+    575,
+    36
+   ],
+   [
+    191,
+    549,
+    35
+   ],
+   [
+    196,
+    520,
+    27
+   ],
+   [
+    201,
+    219,
+    40
+   ],
+   [
+    206,
+    325,
+    30
+   ],
+   [
+    206,
+    663,
+    57
+   ],
+   [
+    211,
+    613,
+    28
+   ],
+   [
+    216,
+    631,
+    40
+   ],
+   [
+    218,
+    620,
+    13
+   ],
+   [
+    221,
+    619,
+    36
+   ],
+   [
+    226,
+    547,
+    30
+   ],
+   [
+    226,
+    954,
+    51
+   ],
+   [
+    231,
+    1006,
+    23
+   ],
+   [
+    236,
+    806,
+    25
+   ],
+   [
+    237,
+    746,
+    23
+   ],
+   [
+    241,
+    552,
+    61
+   ],
+   [
+    246,
+    434,
+    34
+   ],
+   [
+    251,
+    485,
+    33
+   ],
+   [
+    256,
+    204,
+    52
+   ],
+   [
+    261,
+    207,
+    78
+   ],
+   [
+    266,
+    699,
+    80
+   ],
+   [
+    266,
+    749,
+    89
+   ],
+   [
+    271,
+    245,
+    76
+   ],
+   [
+    276,
+    539,
+    73
+   ],
+   [
+    277,
+    466,
+    47
+   ],
+   [
+    281,
+    359,
+    56
+   ],
+   [
+    286,
+    277,
+    61
+   ],
+   [
+    291,
+    103,
+    62
+   ],
+   [
+    296,
+    168,
+    60
+   ],
+   [
+    301,
+    163,
+    74
+   ],
+   [
+    306,
+    261,
+    69
+   ],
+   [
+    311,
+    273,
+    58
+   ],
+   [
+    316,
+    251,
+    61
+   ],
+   [
+    320,
+    594,
+    79
+   ],
+   [
+    321,
+    344,
+    72
+   ]
+  ]
+ }
+}

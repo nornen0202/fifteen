@@ -1,0 +1,308 @@
+{
+ "at": "2026-12-28",
+ "device": {
+  "kind": "phone",
+  "model": "SM-F971N",
+  "android": "17"
+ },
+ "summary": {
+  "fetch_ms": 333.7,
+  "ready_ms": 1042.8,
+  "photo_total_ms": 88.7,
+  "infer_1mp_ms": 33.9,
+  "infer_1mp_first_after_ready_ms": 59.4,
+  "infer_n": 25,
+  "reel_ms": 2131.5,
+  "reel_max_ms": 2471,
+  "full_1080": {
+   "ms": 3798.7,
+   "failed": [],
+   "note": "판정 기준이 없는 참고값"
+  },
+  "limits": {
+   "infer_1mp_ms": 300,
+   "reel_ms": 20000
+  },
+  "pass": {
+   "infer": true,
+   "reel": true
+  }
+ },
+ "chrome": "159.0.8154.112",
+ "cores": 8,
+ "encoder": {
+  "hardware_available": true,
+  "software_available": true
+ },
+ "repeat": 5,
+ "fetch_ms": [
+  592.4,
+  296,
+  362.8,
+  333.7,
+  315.5
+ ],
+ "ready_ms": [
+  991.1,
+  942.9,
+  1159.3,
+  1085.5,
+  1042.8
+ ],
+ "photos": [
+  {
+   "round": 1,
+   "file": "oyen-5.jpg",
+   "pixels": 701440,
+   "total": 94.2,
+   "decode": 51.6,
+   "copy": 8.7,
+   "infer": 33
+  },
+  {
+   "round": 1,
+   "file": "oyen-3.jpg",
+   "pixels": 969728,
+   "total": 56.4,
+   "decode": 26.8,
+   "copy": 6.6,
+   "infer": 22.5
+  },
+  {
+   "round": 1,
+   "file": "oyen-1.jpg",
+   "pixels": 701440,
+   "total": 59.6,
+   "decode": 32.1,
+   "copy": 5.8,
+   "infer": 21.3
+  },
+  {
+   "round": 1,
+   "file": "oyen-2.jpg",
+   "pixels": 698368,
+   "total": 84.2,
+   "decode": 36.1,
+   "copy": 6.2,
+   "infer": 41.8
+  },
+  {
+   "round": 1,
+   "file": "oyen-4.jpg",
+   "pixels": 886784,
+   "total": 52.3,
+   "decode": 26.8,
+   "copy": 6,
+   "infer": 19.1
+  },
+  {
+   "round": 2,
+   "file": "oyen-5.jpg",
+   "pixels": 701440,
+   "total": 110.7,
+   "decode": 60.1,
+   "copy": 7.4,
+   "infer": 42.4
+  },
+  {
+   "round": 2,
+   "file": "oyen-3.jpg",
+   "pixels": 969728,
+   "total": 53.8,
+   "decode": 25,
+   "copy": 6.2,
+   "infer": 22.4
+  },
+  {
+   "round": 2,
+   "file": "oyen-1.jpg",
+   "pixels": 701440,
+   "total": 60.6,
+   "decode": 23.1,
+   "copy": 7.5,
+   "infer": 29.8
+  },
+  {
+   "round": 2,
+   "file": "oyen-2.jpg",
+   "pixels": 698368,
+   "total": 127.6,
+   "decode": 51.6,
+   "copy": 9.8,
+   "infer": 65.7
+  },
+  {
+   "round": 2,
+   "file": "oyen-4.jpg",
+   "pixels": 886784,
+   "total": 88.7,
+   "decode": 46.8,
+   "copy": 11,
+   "infer": 30.6
+  },
+  {
+   "round": 3,
+   "file": "oyen-5.jpg",
+   "pixels": 701440,
+   "total": 146.6,
+   "decode": 74,
+   "copy": 9.2,
+   "infer": 62.6
+  },
+  {
+   "round": 3,
+   "file": "oyen-3.jpg",
+   "pixels": 969728,
+   "total": 91.7,
+   "decode": 37.7,
+   "copy": 14,
+   "infer": 39.7
+  },
+  {
+   "round": 3,
+   "file": "oyen-1.jpg",
+   "pixels": 701440,
+   "total": 79.7,
+   "decode": 35.4,
+   "copy": 9.9,
+   "infer": 33.9
+  },
+  {
+   "round": 3,
+   "file": "oyen-2.jpg",
+   "pixels": 698368,
+   "total": 128.5,
+   "decode": 53.8,
+   "copy": 8.5,
+   "infer": 65.9
+  },
+  {
+   "round": 3,
+   "file": "oyen-4.jpg",
+   "pixels": 886784,
+   "total": 83.7,
+   "decode": 35.2,
+   "copy": 17.1,
+   "infer": 31.2
+  },
+  {
+   "round": 4,
+   "file": "oyen-5.jpg",
+   "pixels": 701440,
+   "total": 149.1,
+   "decode": 78.6,
+   "copy": 10.3,
+   "infer": 59.4
+  },
+  {
+   "round": 4,
+   "file": "oyen-3.jpg",
+   "pixels": 969728,
+   "total": 99.7,
+   "decode": 52.1,
+   "copy": 11.6,
+   "infer": 35.7
+  },
+  {
+   "round": 4,
+   "file": "oyen-1.jpg",
+   "pixels": 701440,
+   "total": 70.2,
+   "decode": 32.3,
+   "copy": 7.4,
+   "infer": 30.1
+  },
+  {
+   "round": 4,
+   "file": "oyen-2.jpg",
+   "pixels": 698368,
+   "total": 127.4,
+   "decode": 53.3,
+   "copy": 8.6,
+   "infer": 65.1
+  },
+  {
+   "round": 4,
+   "file": "oyen-4.jpg",
+   "pixels": 886784,
+   "total": 79.4,
+   "decode": 37.3,
+   "copy": 10.8,
+   "infer": 30.9
+  },
+  {
+   "round": 5,
+   "file": "oyen-5.jpg",
+   "pixels": 701440,
+   "total": 153.8,
+   "decode": 76.1,
+   "copy": 11.3,
+   "infer": 60.8
+  },
+  {
+   "round": 5,
+   "file": "oyen-3.jpg",
+   "pixels": 969728,
+   "total": 136.2,
+   "decode": 49.9,
+   "copy": 25,
+   "infer": 60.9
+  },
+  {
+   "round": 5,
+   "file": "oyen-1.jpg",
+   "pixels": 701440,
+   "total": 67,
+   "decode": 29.1,
+   "copy": 6.9,
+   "infer": 30.1
+  },
+  {
+   "round": 5,
+   "file": "oyen-2.jpg",
+   "pixels": 698368,
+   "total": 121.7,
+   "decode": 47.7,
+   "copy": 8.6,
+   "infer": 65
+  },
+  {
+   "round": 5,
+   "file": "oyen-4.jpg",
+   "pixels": 886784,
+   "total": 80,
+   "decode": 36.9,
+   "copy": 12.2,
+   "infer": 30.6
+  }
+ ],
+ "reel_ms": [
+  2471,
+  2113.1,
+  2131.5,
+  2069.9,
+  2155.3
+ ],
+ "reel_bytes": [
+  7180487,
+  7218049,
+  7218109,
+  7218043,
+  7218109
+ ],
+ "hidden": [],
+ "full": [
+  {
+   "ms": 3799.3,
+   "bytes": 14136230
+  },
+  {
+   "ms": 3759.6,
+   "bytes": 14207380
+  },
+  {
+   "ms": 3798.7,
+   "bytes": 14136230
+  }
+ ]
+}

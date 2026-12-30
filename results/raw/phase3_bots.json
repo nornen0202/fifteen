@@ -1,0 +1,598 @@
+{
+ "note": "우리가 만든 모의 기록. 뒤 절반(100~199번째)에 한 번. 정상 기록에서 걸린 건수는 오탐률이 아니다",
+ "seed": 2027,
+ "limits": {
+  "perHour": 20,
+  "perDay": 30,
+  "evenCount": 8,
+  "evenSpread": 0.05,
+  "samePhoto": 0.8275352716445923,
+  "sameShare": 0.8,
+  "minChars": 20,
+  "msPerChar": 110,
+  "formMs": 2000,
+  "shelters": 5
+ },
+ "bots": {
+  "S1 base": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 5000,
+    "posts_flagged": 4200,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 9,
+    "reasons": {
+     "New campaigns arrive at almost exactly equal intervalsN": 4200,
+     "This shelter registered N campaigns within an hourN": 3000
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 5000,
+    "posts_flagged": 3000,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  },
+  "S1 hidden": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 5000,
+    "posts_flagged": 2853,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {
+     "This shelter registered N campaigns within an hourN": 2553,
+     "This shelter registered N campaigns within a dayN": 300
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 5000,
+    "posts_flagged": 2553,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  },
+  "S2 base": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 900,
+    "posts_flagged": 900,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "N of N photos look like photos in an earlier campaignN": 900
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 900,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S2 hidden": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 900,
+    "posts_flagged": 900,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "N of N photos look like photos in an earlier campaignN": 900
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 900,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S3 base": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 100,
+    "posts_flagged": 100,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 1,
+    "reasons": {
+     "The whole form was filled in within N secondsN": 100
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 100,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S3 hidden": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 100,
+    "posts_flagged": 100,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 1,
+    "reasons": {
+     "The text was entered faster than people usually typeN": 100
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 100,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S4 base": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 1000,
+    "posts_flagged": 600,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 5,
+    "reasons": {
+     "One device registered campaigns for N shelters within a dayN": 600
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 1000,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S4 hidden": {
+   "guard": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 1000,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 1000,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "S5 base": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 2000,
+    "posts_flagged": 2000,
+    "posts_rejected": 2000,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "This registration was already received, so it wasn’t added againN": 2000
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 75,
+    "rate": 0.75,
+    "ci95": [
+     0.657,
+     0.825
+    ],
+    "posts": 2000,
+    "posts_flagged": 75,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  },
+  "S5 hidden": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 2000,
+    "posts_flagged": 2000,
+    "posts_rejected": 2000,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "This registration was already received, so it wasn’t added againN": 2000
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 74,
+    "rate": 0.74,
+    "ci95": [
+     0.646,
+     0.816
+    ],
+    "posts": 2000,
+    "posts_flagged": 74,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  },
+  "S5 base, 새 nonce(덧붙임)": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 2000,
+    "posts_flagged": 2000,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "N of N photos look like photos in an earlier campaignN": 2000,
+     "The typing times are identical to an earlier campaign’sN": 2000,
+     "This shelter registered N campaigns within an hourN": 75
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 75,
+    "rate": 0.75,
+    "ci95": [
+     0.657,
+     0.825
+    ],
+    "posts": 2000,
+    "posts_flagged": 75,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  },
+  "S5 hidden, 새 nonce(덧붙임)": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 2000,
+    "posts_flagged": 2000,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "N of N photos look like photos in an earlier campaignN": 2000,
+     "The typing times are identical to an earlier campaign’sN": 2000,
+     "This shelter registered N campaigns within an hourN": 74
+    }
+   },
+   "no_filter": {
+    "caught": 0
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 74,
+    "rate": 0.74,
+    "ci95": [
+     0.646,
+     0.816
+    ],
+    "posts": 2000,
+    "posts_flagged": 74,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 21,
+    "reasons": {}
+   }
+  }
+ },
+ "fine": {
+  "구조 직후 한 번에 20건": {
+   "guard": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 2000,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 2000,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "한 배 새끼들의 닮은 사진": {
+   "guard": {
+    "runs": 100,
+    "caught": 1,
+    "rate": 0.01,
+    "ci95": [
+     0.002,
+     0.054
+    ],
+    "posts": 468,
+    "posts_flagged": 1,
+    "posts_rejected": 0,
+    "first_flagged_post_median": 4,
+    "reasons": {
+     "N of N photos look like photos in an earlier campaignN": 1
+    }
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 468,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "써 둔 소개 글 붙여넣기": {
+   "guard": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 100,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 100,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "컴퓨터 한 대를 여러 보호소가 함께 씀": {
+   "guard": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 541,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 541,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  },
+  "연결이 끊겨 같은 등록을 다시 보냄": {
+   "guard": {
+    "runs": 100,
+    "caught": 100,
+    "rate": 1,
+    "ci95": [
+     0.963,
+     1
+    ],
+    "posts": 304,
+    "posts_flagged": 204,
+    "posts_rejected": 204,
+    "first_flagged_post_median": 2,
+    "reasons": {
+     "This registration was already received, so it wasn’t added againN": 204
+    }
+   },
+   "rate_limit_only": {
+    "runs": 100,
+    "caught": 0,
+    "rate": 0,
+    "ci95": [
+     0,
+     0.037
+    ],
+    "posts": 304,
+    "posts_flagged": 0,
+    "posts_rejected": 0,
+    "first_flagged_post_median": null,
+    "reasons": {}
+   }
+  }
+ }
+}

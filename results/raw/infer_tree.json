@@ -1,0 +1,581 @@
+{
+ "cmd": "node spikes/infer/measure.mjs --artifacts <폴더> --out results/raw/infer_tree.json --models mobilenetv3_small.fp32,mobilenetv3_small.int8,mobilenetv4_conv_small.fp32,mobilenetv4_conv_small.int8,efficientnet_lite0.fp32,efficientnet_lite0.int8,dinov2_s.fp32,dinov2_s.int8 --throttle 4,6 --mode tree",
+ "mode": "tree",
+ "started": "2026-12-25T21:29:38.741Z",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 4,
+   "achieved": "processes=12 achieved=4.24x run_slice=3.2ms",
+   "host": {
+    "cpuBusyPct": 97,
+    "freeMemMB": 616
+   },
+   "calibration": {
+    "mainMs": 343.4,
+    "workerMs": 512
+   },
+   "model": "mobilenetv3_small.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 6338718,
+   "fetchMs": 186.1,
+   "createMs": 1503,
+   "firstRunMs": 124.2,
+   "firstLoadMs": 1813.3,
+   "medianMs": 60.2,
+   "meanMs": 60.7,
+   "p95Ms": 114.7,
+   "minMs": 9.9,
+   "runs": 30,
+   "preprocessMedianMs": 506.2,
+   "pageMemoryBytes": 38932939,
+   "featureHead": [
+    -0.2496,
+    1.4394,
+    0.2348,
+    0.041
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=9 achieved=6.19x run_slice=3.8ms",
+   "host": {
+    "cpuBusyPct": 74,
+    "freeMemMB": 308
+   },
+   "calibration": {
+    "mainMs": 358.2,
+    "workerMs": 388.4
+   },
+   "model": "mobilenetv3_small.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 6338718,
+   "fetchMs": 280.1,
+   "createMs": 2080,
+   "firstRunMs": 250.8,
+   "firstLoadMs": 2610.9,
+   "medianMs": 73.8,
+   "meanMs": 82.3,
+   "p95Ms": 166.3,
+   "minMs": 11.9,
+   "runs": 30,
+   "preprocessMedianMs": 387.1,
+   "pageMemoryBytes": 38932739,
+   "featureHead": [
+    -0.2496,
+    1.4394,
+    0.2348,
+    0.041
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=9 achieved=4.23x run_slice=3.3ms",
+   "host": {
+    "cpuBusyPct": 61,
+    "freeMemMB": 847
+   },
+   "calibration": {
+    "mainMs": 246.2,
+    "workerMs": 286.3
+   },
+   "model": "mobilenetv3_small.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 1797037,
+   "fetchMs": 593.5,
+   "createMs": 1943.9,
+   "firstRunMs": 164.7,
+   "firstLoadMs": 2702.2,
+   "medianMs": 72.6,
+   "meanMs": 78.8,
+   "p95Ms": 136.2,
+   "minMs": 22,
+   "runs": 30,
+   "preprocessMedianMs": 299.9,
+   "pageMemoryBytes": 25499102,
+   "featureHead": [
+    0.4313,
+    0.4313,
+    0.3882,
+    -0.345
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=9 achieved=6.19x run_slice=3.9ms",
+   "host": {
+    "cpuBusyPct": 99,
+    "freeMemMB": 944
+   },
+   "calibration": {
+    "mainMs": 391.7,
+    "workerMs": 476.5
+   },
+   "model": "mobilenetv3_small.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 1797037,
+   "fetchMs": 193.5,
+   "createMs": 2865.2,
+   "firstRunMs": 293.8,
+   "firstLoadMs": 3352.5,
+   "medianMs": 103.3,
+   "meanMs": 103,
+   "p95Ms": 174.3,
+   "minMs": 27.6,
+   "runs": 30,
+   "preprocessMedianMs": 562.7,
+   "pageMemoryBytes": 25499758,
+   "featureHead": [
+    0.4313,
+    0.4313,
+    0.3882,
+    -0.345
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=9 achieved=4.23x run_slice=3.1ms",
+   "host": {
+    "cpuBusyPct": 47,
+    "freeMemMB": 966
+   },
+   "calibration": {
+    "mainMs": 255.1,
+    "workerMs": 246
+   },
+   "model": "mobilenetv4_conv_small.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 10160504,
+   "fetchMs": 240.2,
+   "createMs": 1257.6,
+   "firstRunMs": 139.3,
+   "firstLoadMs": 1637.1,
+   "medianMs": 81.6,
+   "meanMs": 83.1,
+   "p95Ms": 134.8,
+   "minMs": 27,
+   "runs": 30,
+   "preprocessMedianMs": 300.4,
+   "pageMemoryBytes": 55586738,
+   "featureHead": [
+    0.0024,
+    0.4195,
+    0,
+    0.3587
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=9 achieved=6.18x run_slice=3.7ms",
+   "host": {
+    "cpuBusyPct": 57,
+    "freeMemMB": 1193
+   },
+   "calibration": {
+    "mainMs": 373.9,
+    "workerMs": 362.6
+   },
+   "model": "mobilenetv4_conv_small.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 10160504,
+   "fetchMs": 303.7,
+   "createMs": 1545.7,
+   "firstRunMs": 191.5,
+   "firstLoadMs": 2040.9,
+   "medianMs": 114.3,
+   "meanMs": 120.7,
+   "p95Ms": 175,
+   "minMs": 56.6,
+   "runs": 30,
+   "preprocessMedianMs": 380.3,
+   "pageMemoryBytes": 55588946,
+   "featureHead": [
+    0.0024,
+    0.4195,
+    0,
+    0.3587
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=9 achieved=4.21x run_slice=3.2ms",
+   "host": {
+    "cpuBusyPct": 72,
+    "freeMemMB": 826
+   },
+   "calibration": {
+    "mainMs": 243.5,
+    "workerMs": 268.1
+   },
+   "model": "mobilenetv4_conv_small.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 2910748,
+   "fetchMs": 155.4,
+   "createMs": 1593.8,
+   "firstRunMs": 132.4,
+   "firstLoadMs": 1881.6,
+   "medianMs": 80.6,
+   "meanMs": 79.6,
+   "p95Ms": 122.6,
+   "minMs": 32.9,
+   "runs": 30,
+   "preprocessMedianMs": 241.4,
+   "pageMemoryBytes": 26611702,
+   "featureHead": [
+    0.2418,
+    0.6828,
+    0,
+    0.0427
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=9 achieved=6.19x run_slice=3.8ms",
+   "host": {
+    "cpuBusyPct": 60,
+    "freeMemMB": 845
+   },
+   "calibration": {
+    "mainMs": 384.9,
+    "workerMs": 372.7
+   },
+   "model": "mobilenetv4_conv_small.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 2910748,
+   "fetchMs": 149.6,
+   "createMs": 2293.4,
+   "firstRunMs": 236.8,
+   "firstLoadMs": 2679.7,
+   "medianMs": 140.6,
+   "meanMs": 143.3,
+   "p95Ms": 239.9,
+   "minMs": 62.7,
+   "runs": 30,
+   "preprocessMedianMs": 399.2,
+   "pageMemoryBytes": 26612898,
+   "featureHead": [
+    0.2418,
+    0.6828,
+    0,
+    0.0427
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=9 achieved=4.23x run_slice=3.2ms",
+   "host": {
+    "cpuBusyPct": 82,
+    "freeMemMB": 741
+   },
+   "calibration": {
+    "mainMs": 260.5,
+    "workerMs": 286.6
+   },
+   "model": "efficientnet_lite0.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 13632714,
+   "fetchMs": 316.4,
+   "createMs": 1191.5,
+   "firstRunMs": 277.7,
+   "firstLoadMs": 1785.6,
+   "medianMs": 263.4,
+   "meanMs": 255.3,
+   "p95Ms": 328.4,
+   "minMs": 191.3,
+   "runs": 30,
+   "preprocessMedianMs": 291.4,
+   "pageMemoryBytes": 65220224,
+   "featureHead": [
+    0,
+    0,
+    0.9204,
+    0
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=14 achieved=6.18x run_slice=4.2ms",
+   "host": {
+    "cpuBusyPct": 92,
+    "freeMemMB": 389
+   },
+   "calibration": {
+    "mainMs": 389,
+    "workerMs": 433.6
+   },
+   "model": "efficientnet_lite0.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 13632714,
+   "fetchMs": 500.6,
+   "createMs": 3930,
+   "firstRunMs": 335.7,
+   "firstLoadMs": 4766.2,
+   "medianMs": 356.7,
+   "meanMs": 360.7,
+   "p95Ms": 500.8,
+   "minMs": 266.6,
+   "runs": 30,
+   "preprocessMedianMs": 1047.8,
+   "pageMemoryBytes": 65220812,
+   "featureHead": [
+    0,
+    0,
+    0.9204,
+    0
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=11 achieved=4.23x run_slice=3.5ms",
+   "host": {
+    "cpuBusyPct": 94,
+    "freeMemMB": 739
+   },
+   "calibration": {
+    "mainMs": 269.9,
+    "workerMs": 341.7
+   },
+   "model": "efficientnet_lite0.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 3910061,
+   "fetchMs": 254.3,
+   "createMs": 1936.6,
+   "firstRunMs": 505.5,
+   "firstLoadMs": 2696.4,
+   "medianMs": 360.6,
+   "meanMs": 356.2,
+   "p95Ms": 409.3,
+   "minMs": 285.9,
+   "runs": 30,
+   "preprocessMedianMs": 422.6,
+   "pageMemoryBytes": 36520903,
+   "featureHead": [
+    0,
+    0,
+    1.7993,
+    0
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=11 achieved=6.19x run_slice=4.0ms",
+   "host": {
+    "cpuBusyPct": 94,
+    "freeMemMB": 1151
+   },
+   "calibration": {
+    "mainMs": 397.3,
+    "workerMs": 534.2
+   },
+   "model": "efficientnet_lite0.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 3910061,
+   "fetchMs": 114.7,
+   "createMs": 2230.3,
+   "firstRunMs": 592.7,
+   "firstLoadMs": 2937.7,
+   "medianMs": 494.2,
+   "meanMs": 470.4,
+   "p95Ms": 527,
+   "minMs": 327.7,
+   "runs": 30,
+   "preprocessMedianMs": 605,
+   "pageMemoryBytes": 36521171,
+   "featureHead": [
+    0,
+    0,
+    1.7993,
+    0
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=17 achieved=4.23x run_slice=3.3ms",
+   "host": {
+    "cpuBusyPct": 86,
+    "freeMemMB": 678
+   },
+   "calibration": {
+    "mainMs": 271.4,
+    "workerMs": 284.3
+   },
+   "model": "dinov2_s.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 87363624,
+   "fetchMs": 912,
+   "createMs": 2240.1,
+   "firstRunMs": 2131.4,
+   "firstLoadMs": 5283.5,
+   "medianMs": 1897,
+   "meanMs": 1932.3,
+   "p95Ms": 2462.1,
+   "minMs": 1481.5,
+   "runs": 30,
+   "preprocessMedianMs": 377.3,
+   "pageMemoryBytes": 332058152,
+   "featureHead": [
+    -0.3102,
+    -1.0727,
+    -2.6229,
+    -0.1424
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=19 achieved=6.17x run_slice=4.6ms",
+   "host": {
+    "cpuBusyPct": 88,
+    "freeMemMB": 310
+   },
+   "calibration": {
+    "mainMs": 435,
+    "workerMs": 576.1
+   },
+   "model": "dinov2_s.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 87363624,
+   "fetchMs": 1921.9,
+   "createMs": 3948.1,
+   "firstRunMs": 7644.5,
+   "firstLoadMs": 13514.6,
+   "medianMs": 2782.1,
+   "meanMs": 3129.7,
+   "p95Ms": 4413.7,
+   "minMs": 2301.8,
+   "runs": 30,
+   "preprocessMedianMs": 756.3,
+   "pageMemoryBytes": 332058676,
+   "featureHead": [
+    -0.3102,
+    -1.0727,
+    -2.6229,
+    -0.1424
+   ]
+  },
+  {
+   "throttle": 4,
+   "achieved": "processes=13 achieved=4.23x run_slice=3.3ms",
+   "host": {
+    "cpuBusyPct": 63,
+    "freeMemMB": 1826
+   },
+   "calibration": {
+    "mainMs": 257.4,
+    "workerMs": 266.3
+   },
+   "model": "dinov2_s.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 23177011,
+   "fetchMs": 249.4,
+   "createMs": 1499.7,
+   "firstRunMs": 1445.6,
+   "firstLoadMs": 3194.7,
+   "medianMs": 1513.6,
+   "meanMs": 1460.8,
+   "p95Ms": 1585.4,
+   "minMs": 1134.8,
+   "runs": 30,
+   "preprocessMedianMs": 270.3,
+   "pageMemoryBytes": 94526531,
+   "featureHead": [
+    -0.6125,
+    -1.0631,
+    -2.8596,
+    -0.356
+   ]
+  },
+  {
+   "throttle": 6,
+   "achieved": "processes=20 achieved=6.19x run_slice=4.1ms",
+   "host": {
+    "cpuBusyPct": 82,
+    "freeMemMB": 8
+   },
+   "calibration": {
+    "mainMs": 419.6,
+    "workerMs": 643
+   },
+   "model": "dinov2_s.int8",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 23177011,
+   "fetchMs": 900.6,
+   "createMs": 3447.1,
+   "firstRunMs": 2676,
+   "firstLoadMs": 7023.7,
+   "medianMs": 1965.8,
+   "meanMs": 1954.5,
+   "p95Ms": 2236.6,
+   "minMs": 1594,
+   "runs": 30,
+   "preprocessMedianMs": 527.9,
+   "pageMemoryBytes": 94527479,
+   "featureHead": [
+    -0.6125,
+    -1.0631,
+    -2.8596,
+    -0.356
+   ]
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "env": {
+  "time": "2026-12-25T21:41:02.330Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hints": {
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "159"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "159.0.8154.113"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159.0.8154.113"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0"
+  },
+  "cores": 12,
+  "deviceMemoryGB": 16,
+  "secureContext": true,
+  "crossOriginIsolated": true,
+  "webgpu": true,
+  "webcodecs": true
+ }
+}

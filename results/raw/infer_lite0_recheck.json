@@ -1,0 +1,149 @@
+{
+ "cmd": "node spikes/infer/measure.mjs --artifacts <폴더> --out results/raw/infer_lite0_recheck.json --models efficientnet_lite0.fp32,mobilenetv4_conv_small.fp32,efficientnet_lite0.fp32 --throttle 1",
+ "mode": "cdp",
+ "started": "2026-12-25T21:46:17.752Z",
+ "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+ "rows": [
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 76,
+    "freeMemMB": 1282
+   },
+   "calibration": {
+    "mainMs": 63.3,
+    "workerMs": 65.8
+   },
+   "model": "efficientnet_lite0.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 13632714,
+   "fetchMs": 62.5,
+   "createMs": 256.2,
+   "firstRunMs": 58.7,
+   "firstLoadMs": 377.3,
+   "medianMs": 41.1,
+   "meanMs": 42.1,
+   "p95Ms": 50.6,
+   "minMs": 36.9,
+   "runs": 30,
+   "preprocessMedianMs": 62.3,
+   "pageMemoryBytes": 65219358,
+   "featureHead": [
+    0,
+    0,
+    0.9204,
+    0
+   ]
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 75,
+    "freeMemMB": 1420
+   },
+   "calibration": {
+    "mainMs": 68.6,
+    "workerMs": 146
+   },
+   "model": "mobilenetv4_conv_small.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 10160504,
+   "fetchMs": 85.9,
+   "createMs": 766.7,
+   "firstRunMs": 45.2,
+   "firstLoadMs": 897.8,
+   "medianMs": 26,
+   "meanMs": 26.1,
+   "p95Ms": 28.9,
+   "minMs": 22.1,
+   "runs": 30,
+   "preprocessMedianMs": 108.5,
+   "pageMemoryBytes": 55585880,
+   "featureHead": [
+    0.0024,
+    0.4195,
+    0,
+    0.3587
+   ]
+  },
+  {
+   "throttle": 1,
+   "host": {
+    "cpuBusyPct": 97,
+    "freeMemMB": 1005
+   },
+   "calibration": {
+    "mainMs": 69.5,
+    "workerMs": 77.6
+   },
+   "model": "efficientnet_lite0.fp32",
+   "ep": "wasm1",
+   "threads": 1,
+   "bytes": 13632714,
+   "fetchMs": 102.9,
+   "createMs": 389.7,
+   "firstRunMs": 80.7,
+   "firstLoadMs": 573.3,
+   "medianMs": 67.2,
+   "meanMs": 66.3,
+   "p95Ms": 71.5,
+   "minMs": 58.9,
+   "runs": 30,
+   "preprocessMedianMs": 101.5,
+   "pageMemoryBytes": 65225592,
+   "featureHead": [
+    0,
+    0,
+    0.9204,
+    0
+   ]
+  }
+ ],
+ "chrome": "Chrome/159.0.8154.113",
+ "env": {
+  "time": "2026-12-25T21:46:42.285Z",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hints": {
+   "brands": [
+    {
+     "brand": "Google Chrome",
+     "version": "159"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Google Chrome",
+     "version": "159.0.8154.113"
+    },
+    {
+     "brand": "Not/A)Brand",
+     "version": "8.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "159.0.8154.113"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Windows",
+   "platformVersion": "19.0.0"
+  },
+  "cores": 12,
+  "deviceMemoryGB": 16,
+  "secureContext": true,
+  "crossOriginIsolated": true,
+  "webgpu": true,
+  "webcodecs": true
+ }
+}

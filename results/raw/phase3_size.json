@@ -1,0 +1,35 @@
+{
+ "note": "이 서버의 gzip(기본 단계) 전송 바이트, 머리글 포함",
+ "start_page": {
+  "code": 46046,
+  "fonts": 68922,
+  "samples": 454590,
+  "total": 569558
+ },
+ "through_reel": {
+  "code": 82899,
+  "samples": 1005750,
+  "model": 5222323,
+  "engine": 3867134,
+  "fonts": 68922,
+  "total": 10247028
+ },
+ "files": {
+  "/model/model.onnx": 5211892,
+  "/vendor/ort/ort-wasm-simd-threaded.wasm": 3840174,
+  "/samples/kopi-1.jpg": 192960,
+  "/samples/oyen-4.jpg": 141179,
+  "/samples/oyen-5.jpg": 133714,
+  "/samples/oyen-2.jpg": 113994,
+  "/samples/kopi-2.jpg": 110761,
+  "/samples/oyen-3.jpg": 97011,
+  "/samples/kopi-3.jpg": 85053,
+  "/samples/oyen-1.jpg": 65262,
+  "/samples/kopi-4.jpg": 57929,
+  "/fonts/hanken-grotesk-latin-wght-normal.woff2": 35901
+ },
+ "engine_wasm": {
+  "raw": 14848852,
+  "brotli_q9": 2798035
+ }
+}

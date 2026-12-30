@@ -1,0 +1,29 @@
+Fifteen
+Copyright 2026 The Fifteen contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), except for the items below.
+
+MODEL FILES (artifacts/app/model/model.onnx, artifacts/app/model/heads.bin)
+  Starting weights: timm/mobilenetv4_conv_small.e2400_r224_in1k (Apache-2.0).
+  It learned from the outputs of timm/vit_small_patch14_dinov2.lvd142m (Apache-2.0).
+  Training photos and scores: the Kaggle competition "PetFinder.my - AI Fur Good",
+  whose data is for the competition and non-commercial use and may not be
+  redistributed. None of that data is included here. The pet check also
+  learned from Open Images V7 photos (listed as CC BY 2.0; annotations by
+  Google LLC, CC BY 4.0). Check those terms before using the model files
+  for anything else.
+
+OPEN IMAGES LISTS (splits/h4_*.csv, splits/h6_*.csv)
+  Photo IDs, labels and boxes from Open Images V7, annotations by Google LLC
+  under CC BY 4.0. We selected rows and added our own split columns.
+
+SAMPLE PHOTOS (app/www/samples/*.jpg)
+  CC BY 2.0. Authors, titles, sources and changes: PHOTO-CREDITS.md.
+
+FONTS (app/www/fonts/)
+  Gabarito and Hanken Grotesk, SIL Open Font License 1.1.
+  Texts: Gabarito-OFL.txt, HankenGrotesk-OFL.txt.
+
+LIBRARIES (installed by npm, not included here)
+  The page loads onnxruntime-web (MIT), mp4-muxer (MIT) and
+  qrcode-generator (MIT). Test and server tools: docs/LICENSES.md.

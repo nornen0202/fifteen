@@ -1,0 +1,37 @@
+{
+ "what": "배포한 서버(Cloudflare Workers 무료 플랜)에서 만들기 말고 다른 요청이 쓴 CPU 시간(ms). wrangler tail의 cpuTime은 1ms 단위다. 요청별 원래 줄은 남기지 않았고 아래의 요약만 남았다",
+ "at_utc": "2026-12-29T01:49",
+ "code": "견주기를 고치기 전의 판. 만들기 말고는 그 뒤로 바뀐 것이 적다",
+ "requests": 516,
+ "outcomes": {
+  "ok": 516
+ },
+ "routes": {
+  "DELETE /api/campaigns/:id": {
+   "n": 23,
+   "median": 1,
+   "max": 5
+  },
+  "POST /api/nonce": {
+   "n": 114,
+   "median": 1,
+   "max": 8
+  },
+  "GET /api/campaigns": {
+   "n": 4,
+   "median": 1,
+   "max": 2
+  },
+  "GET /api/campaigns/:id": {
+   "n": 27,
+   "median": 1,
+   "max": 2
+  },
+  "정적 파일": {
+   "n": 328,
+   "median": 0,
+   "max": 2
+  }
+ },
+ "not_measured": "후원, 신고, 사진 보기는 이 기록에 없다"
+}

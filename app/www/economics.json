@@ -1,0 +1,40 @@
+{
+ "active_users": 1000,
+ "scenarios": [
+  {
+   "name": "Low",
+   "visitor_rate": 0.004,
+   "pet_rate": 0.005,
+   "gift_rm": 10,
+   "gifts": 4.2,
+   "shelter_rm": 36.75
+  },
+  {
+   "name": "Middle",
+   "visitor_rate": 0.008,
+   "pet_rate": 0.01,
+   "gift_rm": 25,
+   "gifts": 8.4,
+   "shelter_rm": 206.85
+  },
+  {
+   "name": "High",
+   "visitor_rate": 0.016,
+   "pet_rate": 0.02,
+   "gift_rm": 50,
+   "gifts": 16.8,
+   "shelter_rm": 827.4
+  }
+ ],
+ "users": {
+  "volunteers": 20,
+  "pet_owners": 280,
+  "visitors": 700
+ },
+ "cost": {
+  "free_plan_usd": 0,
+  "paid_plan_usd": 5,
+  "paid_plan_rm": 25,
+  "free_plan_months": 28
+ }
+}

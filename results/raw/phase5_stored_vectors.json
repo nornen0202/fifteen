@@ -1,0 +1,28 @@
+{
+ "what": "저장한 임베딩을 정수로 줄였을 때 내적의 차이와 문턱 판정",
+ "bits": 8,
+ "limit": 0.8275352716445923,
+ "n_photos": 8425,
+ "n_altered_copies": 2700,
+ "accept": "max <= 0.003, changed_farther_than_0.003 == 0",
+ "accepted": true,
+ "model_sha256": "d6c3f7192321fe1e98fd8c906cb401149c7323514a3e030304d8f6bf43fe04b8",
+ "photos": {
+  "pairs": 70972200,
+  "median": 0.0001379,
+  "max": 0.0022861361503601074,
+  "at_or_above_limit": 286,
+  "within_0.003_of_limit": 70,
+  "changed": 3,
+  "changed_farther_than_0.003": 0
+ },
+ "altered_copies_against_photos": {
+  "pairs": 22747500,
+  "median": 0.0001374,
+  "max": 0.002017378807067871,
+  "at_or_above_limit": 2606,
+  "within_0.003_of_limit": 29,
+  "changed": 2,
+  "changed_farther_than_0.003": 0
+ }
+}

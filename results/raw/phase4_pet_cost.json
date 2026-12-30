@@ -1,0 +1,77 @@
+{
+ "measured": "2026-12-28",
+ "note": "로컬 에뮬레이터(miniflare)로 반려인 한 명의 흐름을 잰 것. 확인된 보호소의 캠페인 60개가 있을 때. 실제 플랫폼에서 재지 않았다",
+ "steps": {
+  "reel": {
+   "worker_requests": 14,
+   "rows_read": 212,
+   "rows_written": 0,
+   "kv_get": 6,
+   "kv_put": 0,
+   "by_route": {
+    "GET /api/campaigns": {
+     "requests": 1,
+     "rows_read": 184,
+     "rows_written": 0
+    },
+    "GET /api/photos/:id": {
+     "requests": 6,
+     "rows_read": 0,
+     "rows_written": 0
+    },
+    "GET /api/campaigns/:id": {
+     "requests": 7,
+     "rows_read": 68,
+     "rows_written": 0
+    }
+   }
+  },
+  "full_version": {
+   "worker_requests": 1,
+   "rows_read": 4,
+   "rows_written": 0,
+   "kv_get": 0,
+   "kv_put": 0,
+   "by_route": {
+    "GET /api/campaigns/:id": {
+     "requests": 1,
+     "rows_read": 4,
+     "rows_written": 0
+    }
+   }
+  },
+  "gift": {
+   "worker_requests": 4,
+   "rows_read": 21,
+   "rows_written": 3,
+   "kv_get": 0,
+   "kv_put": 0,
+   "by_route": {
+    "GET /api/campaigns/:id": {
+     "requests": 3,
+     "rows_read": 14,
+     "rows_written": 0
+    },
+    "POST /api/campaigns/:id/gifts": {
+     "requests": 1,
+     "rows_read": 7,
+     "rows_written": 3
+    }
+   }
+  }
+ },
+ "growth": {
+  "few": {
+   "campaigns": 61,
+   "list_rows_read": 184,
+   "cleanup_rows_read": 437
+  },
+  "many": {
+   "campaigns": 721,
+   "list_rows_read": 2164,
+   "cleanup_rows_read": 5057
+  },
+  "list_rows_per_campaign": 3,
+  "cleanup_rows_per_campaign": 7
+ }
+}

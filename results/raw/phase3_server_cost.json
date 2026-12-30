@@ -1,0 +1,183 @@
+{
+ "measured": "2026-12-28",
+ "note": "로컬 에뮬레이터(miniflare)로 예시 사진 5장의 한 흐름을 잰 것. 무료 한도는 docs/HOSTING.md. 실제 플랫폼에서 재지 않았다",
+ "flow_total": {
+  "worker_requests": 7,
+  "static_requests": 79,
+  "rows_read": 46,
+  "rows_written": 13,
+  "kv_put": 1,
+  "kv_get": 1,
+  "kv_delete": 0,
+  "kv_bytes": 582626,
+  "d1_bytes": 38775
+ },
+ "steps": {
+  "open": {
+   "worker_requests": 0,
+   "static_requests": 24,
+   "api_bytes_sent": 0,
+   "rows_read": 0,
+   "rows_written": 0,
+   "queries": 0,
+   "d1_size": 0,
+   "kv_get": 0,
+   "kv_put": 0,
+   "kv_delete": 0,
+   "kv_put_bytes": 0,
+   "by_route": {}
+  },
+  "make": {
+   "worker_requests": 2,
+   "static_requests": 32,
+   "api_bytes_sent": 838,
+   "rows_read": 8,
+   "rows_written": 5,
+   "queries": 16,
+   "d1_size": 65536,
+   "kv_get": 0,
+   "kv_put": 1,
+   "kv_delete": 0,
+   "kv_put_bytes": 582626,
+   "by_route": {
+    "POST /api/nonce": {
+     "requests": 1,
+     "rows_read": 2,
+     "rows_written": 1
+    },
+    "POST /api/campaigns": {
+     "requests": 1,
+     "rows_read": 6,
+     "rows_written": 4
+    }
+   }
+  },
+  "visitor_opens_qr": {
+   "worker_requests": 2,
+   "static_requests": 20,
+   "api_bytes_sent": 584112,
+   "rows_read": 4,
+   "rows_written": 0,
+   "queries": 2,
+   "d1_size": 65536,
+   "kv_get": 1,
+   "kv_put": 0,
+   "kv_delete": 0,
+   "kv_put_bytes": 0,
+   "by_route": {
+    "GET /api/campaigns/:id": {
+     "requests": 1,
+     "rows_read": 4,
+     "rows_written": 0
+    },
+    "GET /api/photos/:id": {
+     "requests": 1,
+     "rows_read": 0,
+     "rows_written": 0
+    }
+   }
+  },
+  "gift_and_ledger": {
+   "worker_requests": 2,
+   "static_requests": 1,
+   "api_bytes_sent": 1818,
+   "rows_read": 12,
+   "rows_written": 3,
+   "queries": 6,
+   "d1_size": 65536,
+   "kv_get": 0,
+   "kv_put": 0,
+   "kv_delete": 0,
+   "kv_put_bytes": 0,
+   "by_route": {
+    "POST /api/campaigns/:id/gifts": {
+     "requests": 1,
+     "rows_read": 7,
+     "rows_written": 3
+    },
+    "GET /api/campaigns/:id": {
+     "requests": 1,
+     "rows_read": 5,
+     "rows_written": 0
+    }
+   }
+  },
+  "maker_opens_ledger": {
+   "worker_requests": 1,
+   "static_requests": 2,
+   "api_bytes_sent": 1374,
+   "rows_read": 5,
+   "rows_written": 0,
+   "queries": 2,
+   "d1_size": 65536,
+   "kv_get": 0,
+   "kv_put": 0,
+   "kv_delete": 0,
+   "kv_put_bytes": 0,
+   "by_route": {
+    "GET /api/campaigns/:id": {
+     "requests": 1,
+     "rows_read": 5,
+     "rows_written": 0
+    }
+   }
+  },
+  "daily_cleanup": {
+   "worker_requests": 0,
+   "static_requests": 0,
+   "api_bytes_sent": 0,
+   "rows_read": 17,
+   "rows_written": 5,
+   "queries": 8,
+   "d1_size": 65536,
+   "kv_get": 0,
+   "kv_put": 0,
+   "kv_delete": 0,
+   "kv_put_bytes": 0,
+   "by_route": {}
+  }
+ },
+ "cpu": {
+  "note": "workerd 프로세스 전체의 CPU 시간(에뮬레이터의 D1과 KV 포함). 무료 플랜의 한도는 요청당 10ms",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "worker_js": {
+   "what": "최근 등록 20건(사진 5장씩)의 임베딩을 풀고 guard를 돌리는 JS만. 저장소 제외",
+   "first_run_ms": 0.4,
+   "warmed_up_ms": 4.7
+  },
+  "empty_request_ms": 2.8,
+  "create_5_photos_ms": 36.2,
+  "create_8_photos_max_size_ms": 66.4,
+  "view_no_gifts_ms": 2.2,
+  "gift_ms": 6.9,
+  "view_150_gifts_ms": 4.9,
+  "busy_create": {
+   "rows_read": 100.48333333333333,
+   "rows_written": 4,
+   "d1_bytes_each": 38775
+  }
+ },
+ "free_plan": {
+  "requests": 100000,
+  "rows_read": 5000000,
+  "rows_written": 100000,
+  "kv_put": 1000,
+  "kv_delete": 1000,
+  "kv_get": 100000,
+  "d1_bytes": 500000000,
+  "kv_bytes": 1000000000
+ },
+ "flows_per_day": {
+  "formula": "한도 ÷ 한 흐름의 양. 저장은 14일 동안 쌓이므로 14로 더 나눈다. 읽기는 하루 등록이 500건을 넘은 최악으로 센다",
+  "worker_requests": 14285,
+  "rows_read_worst": 8833,
+  "rows_written": 7692,
+  "kv_put": 1000,
+  "kv_storage": 122,
+  "d1_storage": 828,
+  "tightest": [
+   "kv_storage",
+   122
+  ]
+ }
+}

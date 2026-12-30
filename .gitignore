@@ -1,0 +1,19 @@
+/data/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+.dev.vars
+dist/
+.wrangler/
+/app/local.json
+# Everything the app and tests write goes to artifacts/. Only the model is kept.
+/artifacts/*
+!/artifacts/app/
+/artifacts/app/*
+!/artifacts/app/model/
+.made-by-make-public
+# Written by deploy.mjs password
+preview-password.txt*
