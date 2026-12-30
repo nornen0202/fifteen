@@ -201,7 +201,9 @@ def adoption_cv(d, fold, extra=()):
     y, out = d["AdoptionSpeed"].to_numpy(), []
     for k in range(5):
         tr, va = fold != k, fold == k
-        m = lgb.train({**LGB, "objective": "multiclass", "num_class": 5}, lgb.Dataset(table_features(d[tr], extra), y[tr], categorical_feature=CATEGORIES, params={"verbose": -1}), ROUNDS)
+        # Binned on one thread: on worker threads LightGBM ignores "verbose" and repeats a warning about gaps in the category codes
+        rows = lgb.Dataset(table_features(d[tr], extra), y[tr], categorical_feature=CATEGORIES, params={"verbose": -1, "num_threads": 1}).construct()
+        m = lgb.train({**LGB, "objective": "multiclass", "num_class": 5}, rows, ROUNDS)
         p = m.predict(table_features(d[va], extra))
         share = np.cumsum(np.bincount(y[tr], minlength=5) / tr.sum())[:4]  # cut the expected grade at the training shares
         rank = (np.argsort(np.argsort(p @ np.arange(5), kind="stable"), kind="stable") + 0.5) / va.sum()
@@ -785,7 +787,7 @@ table([[k, have[k], v] for k, v in MADE_WITH.items()] + [["python", sys.version.
 off = report[~report["same to 3 decimals"]]
 worst = ((off["recomputed"] - off["recorded"]).abs() / off["recorded"].abs()).max() if len(off) else 0.0
 if have != MADE_WITH:
-    say(f"The libraries differ from the recorded run. Small differences in decoding and arithmetic are then expected, and they can flip near-ties in the cover simulation and in the adoption trees. {len(off)} numbers differ in the third decimal or earlier, by at most {worst:.2%} of their value. For the final tests the notebook would have stopped at the first difference.")
+    say("The libraries differ from the recorded run. " + (f"Small differences in decoding and arithmetic are then expected, and they can flip near-ties in the cover simulation and in the adoption trees. {len(off)} numbers differ in the third decimal or earlier, by at most {worst:.2%} of their value." if len(off) else "Every number still matches to three decimals.") + " For the final tests the notebook would have stopped at the first difference.")
 table([[v["file"], f"`{v['command']}`"] for v in RECORD.values()], ["recorded file", "made with"])
 with pd.option_context("display.max_rows", None, "display.precision", 5):
     display(report)
