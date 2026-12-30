@@ -23,7 +23,10 @@ async function walk(width, height) {
   assert.ok(!/\d+(\.\d+)? ?(points|%)|score/i.test(await text(page)), '점수를 보여 주지 않는다');
   await story(page, { delay: 125 }); await shot('4-story');
   const t0 = Date.now();
+  await page.evaluate(() => { navigator.canShare = () => true; navigator.share = async (d) => { self.shared = d.text; }; }); // 휴대폰의 공유 창 대신 글만 받는다
   await press(page, 'Make the reel'); await h1(page, 'reel is ready', 90000);
+  await press(page, 'Share'); const shared = await page.evaluate(() => self.shared);
+  assert.match(shared, /needs RM\d+ for .+\. Contest demo: payments are simulated and no money moves\. https?:\/\/\S+$/, '공유한 글만 보아도 모의 결제임을 알 수 있어야 한다');
   const seconds = (Date.now() - t0) / 1000; await shot('5-reel');
   await press(page, 'Open the giving page'); await h1(page, 'Help Oyen'); await shot('6-give');
   assert.match(await text(page), /Simulated payment\. No money moves\./);
