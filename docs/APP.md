@@ -49,7 +49,10 @@ node app/serve.mjs            # http://localhost:8780/  화면과 서버(에뮬�
 - 추천 표지는 점수가 가장 높은 사진이다. 개·고양이를 못 찾았다고 알린 사진은 추천에서 빼고, 찾은 사진이 한 장도 없으면 추천하지 않는다. 점수는 화면에 보여 주지 않는다. 한 장이거나 한 장이라도 점검하지 못했으면 추천하지 않는다.
 - 2a와 2b는 알리기만 하고 막지 않는다. 자동 확인(`guard.js`)의 사유는 **만든 사람에게만** 보인다: 무엇이 걸렸고 무엇을 하면 되는지. 다른 사람에게는 서버가 닮은 사진을 찾았을 때 후원 화면의 중립적인 한 문장만 보이고, 입력 속도·간격·건수·기기에 관한 사유는 화면에도 응답에도 없다. 검토하는 사람이 없으므로 "Needs review" 같은 말을 쓰지 않는다.
 - 2b는 원본과, 여백을 자른 사본의 코사인 가운데 큰 값을 쓴다. 자를 여백이 없으면(개발용 사진의 약 96%) 두 번째 추론을 하지 않는다. 근거와 한계는 `results/phase3-screenshot.md`.
-- 가로 사진의 초점은 가운데(가로 0.5, 세로 0.42)이고 사람이 끌어서 바꿀 수 있다. 모델로 초점을 고르는 방법은 시험 기준에 못 미쳐 넣지 않았다. 창이 옆에서 들어오는 폭은 0.3이다(`results/phase5-framing.md`).
+- 새로 넣는 가로 사진(가로가 세로보다 긴 것)의 가로 초점은 모델이 고른다(`aim.js`). 사진 위에 화면과 같은 폭의 창 3개를 두고 창마다 추론해, 개·고양이로 보이는 쪽으로 무게를 준 평균을 쓴다. 세로 초점은 0.42다. 시험 기준(+10%p)에는 못 미쳤고(+5.0%p), 만든 사람이 비교 그림을 보고 골라 2026-12-31에 넣었다(이용자 시험이 아니다)(`results/phase5-framing.md`).
+  - 개·고양이를 못 찾은 사진, 추론 실패, 3초를 넘긴 때는 가운데(0.5, 0.42)를 쓴다. 정사각형과 세로 사진도 가운데다. 예시 사진은 미리 정한 초점을 쓴다.
+  - 사람이 끌거나 화살표 키로 옮긴 초점이 늘 먼저다. 모델이 고른 초점에는 `focus.auto`가 붙고, 사람이 옮기면 없어진다.
+  - 표지가 아닌 장면에서 창이 옆에서 들어오는 폭은 `auto`면 0.2, 아니면 0.3이다. 이미 만든 페이지에는 `auto`가 없어 전과 똑같이 보인다.
 - 모델을 받지 못해도 사진 고르기부터 영상까지 할 수 있다.
 
 ## 돈의 경로 (모두 모의)
@@ -136,6 +139,7 @@ python -m app.tests.parity pick && node app/tests/parity.mjs && python -m app.te
 python -m app.tests.trim_parity make && node app/tests/trim_parity.mjs && python -m app.tests.trim_parity compare   # 여백 자르기의 일치
 node app/tests/flow.mjs [--save]                             # 처음부터 끝까지, 키보드, MP4, QR
 node app/tests/pet.mjs [--save]                              # 반려인용 흐름, 1080 MP4, QR, 인코딩 미지원
+node app/tests/aim.mjs                                       # 가로 사진의 초점: 모델, 가운데로 돌아가는 때, 사람이 정한 값, 올린 뒤, 멈춤
 node app/tests/frames.mjs [--save]                           # 이야기 구간의 사진 면적, 단색 바탕, 문구 시간
 node app/tests/phone.mjs                                     # 휴대폰 측정 스크립트를 가짜 adb로
 node --test app/tests/guard.test.mjs                         # 자동 등록 확인 규칙의 경계(시나리오는 app/bots/bots.mjs)
@@ -148,7 +152,7 @@ node app/tests/blocked.mjs [--save]                          # 상한, 스위치
 node app/tests/two.mjs [--save] [--dist]                     # 두 프로필, 서버 없음, 응답 잃음, 닫힌 캠페인. --dist는 배포 묶음으로
 node app/tests/live.mjs https://<주소> [--switch]             # 배포한 곳에서 한 바퀴. 로그인한 PC에서만. 만들기 1건을 쓰고 지운다
 node app/tests/live_cpu.mjs https://<주소>                   # 배포한 곳에서 만들기의 CPU 시간. 잰 건수만큼 하루 상한을 쓰고 지운다
-node app/bench/framing.mjs check                             # 화면 구도 실험의 개발 값이 기록과 같은지
+node app/bench/framing.mjs check | app                       # 화면 구도의 개발 값이 기록과 같은지. app은 앱이 사진을 읽는 경로로
 node app/tests/server_cost.mjs                               # 한 흐름의 요청 수, D1·KV 사용량
 node app/tests/pet_cost.mjs                                  # 반려인 한 명의 사용량, 캠페인이 쌓일 때 늘어나는 읽기
 python -m src.phase4.economics                               # 비용과 모금 계산. 화면이 읽는 app/www/economics.json도 쓴다

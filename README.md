@@ -68,7 +68,7 @@ Some tests skip themselves here because they need files we can't share. `app/tes
 - **Retraining the model.** `src/phase2/distill.py` needs the starting weights (`--weights`, a folder per model with `model.safetensors` and `config.json` from the `timm` pages listed in `docs/LICENSES.md`) and the larger model's outputs (`src/validation/embed.py`), which come from the same missing `dinov2_s.fp32.onnx`. Nothing here prepares those files.
 - **The notebook's input folder.** `notebook/build.py inputs` reads files that only our computer has: the score layer, the features of the Open Images photos and the browser's output for 200 photos. We haven't published the folder yet, so for now the notebook can be read here but not run.
 - **The posting bots.** `app/bots/bots.mjs` reads photo features that `python -m app.bots.photos` makes from the competition photos and our saved features.
-- **Four measurements that only run on Windows:** `app/tests/cost.mjs time`, `app/bench/framing.mjs time`, `app/tests/server_cost.mjs` and `src/validation/dup_report.py`. They use PowerShell, a Windows call that slows the processor, or a Windows font.
+- **Five measurements that only run on Windows:** `app/tests/cost.mjs time`, `app/bench/framing.mjs time` and `apptime`, `app/tests/server_cost.mjs` and `src/validation/dup_report.py`. They use PowerShell, a Windows call that slows the processor, or a Windows font.
 
 Once you have the input folder, running the notebook also needs `pip install psutil ipython ipykernel nbconvert nbclient`.
 

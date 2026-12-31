@@ -1,4 +1,5 @@
 // 사진 한 장씩: 해독 → 모델 입력과 화면용 사본 → 임베딩과 두 판정. 화면을 멈추지 않도록 Worker에서 돈다.
+import { aimAt } from './aim.js';
 import { SIZE, engine, infer } from './model.js';
 import { preparePhoto } from './photo-input.js';
 
@@ -19,12 +20,13 @@ const jobs = {
     if (!('OffscreenCanvas' in self) || !OffscreenCanvas.prototype.convertToBlob) throw Object.assign(new Error('canvas'), { code: 'canvas' });
     return jobs.check(await preparePhoto(args));
   },
-  async check({ width, height, display, rgb, cut, keepRaw, ms }) {
+  async check({ width, height, display, rgb, cut, wide, keepRaw, ms }) {
     const start = performance.now();
     let r = null, inner = null;
     try { r = await infer(rgb); if (cut) inner = await infer(cut.rgb); } catch (e) { if (keepRaw) throw e; } // 점검을 못 해도 사진은 쓸 수 있다
-    return { width, height, display, hash: phash(rgb), checked: !!r, embedding: r?.embedding ?? null, trimmed: inner?.embedding ?? null, score: r?.score ?? null, notPet: r?.notPet ?? false,
-      ...(keepRaw ? { raw: r.raw, box: cut?.box ?? null } : {}), ms: { ...ms, infer: performance.now() - start } };
+    const checked = performance.now(), focus = wide && r && !r.notPet ? await aimAt(wide, { width, height }) : null; // 개·고양이를 못 찾은 사진은 가운데를 쓴다
+    return { width, height, display, hash: phash(rgb), checked: !!r, embedding: r?.embedding ?? null, trimmed: inner?.embedding ?? null, score: r?.score ?? null, notPet: r?.notPet ?? false, focus,
+      ...(keepRaw ? { raw: r.raw, box: cut?.box ?? null } : {}), ms: { ...ms, infer: checked - start, aim: (wide?.ms ?? 0) + performance.now() - checked } };
   },
 };
 

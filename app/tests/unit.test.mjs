@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MAX_CENTS, METHODS, MIN_CENTS, amountProblem, feeOf, ledger, matchLimit, matchOf, maxGift, netOf, parseCents, rm, tooMuch } from '../www/js/money.js';
-import { MODES, STORY, plan } from '../www/js/reel.js';
+import { AIM, focusOf } from '../www/js/aim.js';
+import { MODES, STORY, drawFrame, panFocus, panRect, plan } from '../www/js/reel.js';
 import { draftScale, resizeBicubic } from '../www/js/shrink.js';
 
 test('수수료: 전자지갑과 QR 1.5%, FPX RM1.25', () => assert.deepEqual([feeOf(2500, 'ewallet'), feeOf(5000, 'qr'), feeOf(1000, 'fpx')], [38, 75, 125]));
@@ -24,6 +25,18 @@ test('장면은 1~8장 어느 조합이든 빈틈없이 이어지고 0.6초보�
     assert.equal(lines.length, c); lines.forEach((l) => assert.ok(l.to - l.from >= 75, `문구가 2.5초보다 짧다 ${n} ${mode} ${c} ${l.to - l.from}`));
     if (c === 3) lines.forEach((l) => assert.ok(l.to - l.from <= 135, `문구가 4.5초보다 길다 ${n} ${mode} ${l.to - l.from}`));
   }
+});
+test('구도: 개발에서 고른 값 그대로이고, 개·고양이 쪽 창으로 초점이 간다', () => {
+  assert.deepEqual([AIM.n, AIM.by, AIM.T], [3, 'mean', 2]); const p = { width: 1200, height: 800 }, x = (...z) => focusOf(z.map((v) => ({ z: v })), p, AIM).x;
+  assert.ok(Math.abs(x(1, 1, 1) - 0.5) < 1e-9); assert.ok(x(-9, 0, 0) < 0.35); assert.ok(x(0, 0, -9) > 0.65); assert.equal(focusOf([{ z: 0 }, { z: 0 }, { z: 0 }], p, AIM).y, 0.42);
+});
+test('구도: 모델이 고른 초점만 이동 폭이 0.2이고, 초점이 없거나 사람이 정했으면 전과 같은 0.3이다', () => {
+  const drawn = (focus) => { // 장면마다 첫 프레임에 사진을 그린 가로 자리
+    const xs = [], g = new Proxy({}, { get: (_, k) => (k === 'drawImage' ? (_i, x) => xs.push(x) : k === 'measureText' ? () => ({ width: 1 }) : () => {}), set: () => true }), photos = Array.from({ length: 4 }, () => ({ image: {}, width: 1600, height: 900, mode: 'pan', focus })), reel = { name: 'x', shelter: 'y', captions: [], photos };
+    return plan(reel).shots.filter((s) => s.enter === 'cut').map((s) => { xs.length = 0; drawFrame(g, reel, s.from); return xs[0]; });
+  };
+  const want = (focus, reach) => { const p = { width: 1600, height: 900, focus }, [, , w, h] = panRect(p), s = Math.max(w / p.width, h / p.height); return [0.2, reach].map((r) => w / 2 - panFocus(p, 1, 0, r).x * p.width * s); }, near = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-6, `${a} ${b}`));
+  near(drawn(null), want(null, 0.3)); near(drawn({ x: 0.4, y: 0.42 }), want({ x: 0.4, y: 0.42 }, 0.3)); near(drawn({ x: 0.4, y: 0.42, auto: true }), want({ x: 0.4, y: 0.42 }, 0.2));
 });
 test('축소: Pillow draft와 같은 배율, 단색은 그대로', () => {
   assert.deepEqual([[447, 900], [448, 448], [896, 1000], [3024, 4032], [4032, 4032]].map(([w, h]) => draftScale(w, h, 224)), [1, 1, 2, 4, 8]);

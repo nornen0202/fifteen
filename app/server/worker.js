@@ -90,7 +90,7 @@ async function readCampaign(req, env) {
     if (!s.width || !s.height || Math.max(s.width, s.height) > MAX.side) refuse(413, 'photo-size');
     const f = p.focus; if (f != null && !(between(f.x, 0, 1) && between(f.y, 0, 1))) refuse(400, 'format');
     if (p.mode != null && !['pan', 'fill', 'whole'].includes(p.mode)) refuse(400, 'format');
-    shape.push({ size: p.size, width: s.width, height: s.height, mode: p.mode ?? undefined, focus: f ? { x: f.x, y: f.y } : undefined }); at += p.size;
+    shape.push({ size: p.size, width: s.width, height: s.height, mode: p.mode ?? undefined, focus: f ? { x: f.x, y: f.y, auto: f.auto === true || undefined } : undefined }); at += p.size;
   }
   // 나머지는 임베딩이다. 점검하지 못한 사진과 앱의 예시 사진은 임베딩 없이 온다
   const jpegs = b.slice(from, at), vectors = split(new Uint8Array(b, at)); if (!vectors || vectors.length > shape.length) refuse(400, 'format');

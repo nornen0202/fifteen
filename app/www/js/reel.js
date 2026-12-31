@@ -64,7 +64,7 @@ function shotAt(g, reel, s, t) {
   } else if (s.kind === 'pan' && !s.again) {
     const r = panRect(p), zoom = 1 + 0.04 * t;
     if (r[3] < H) { g.fillStyle = BLUE; g.fillRect(0, 0, W, H); }
-    fillRect(g, p, panFocus(p, zoom, t, s.from ? 0.3 : 0.2), zoom, ...r) /* 첫 화면부터 동물의 대부분이 보이게 조금만 움직인다. 0.3은 개발 사진 100장에서 정했다(results/phase5-framing.md) */;
+    fillRect(g, p, panFocus(p, zoom, t, s.from && !p.focus?.auto ? 0.3 : 0.2), zoom, ...r) /* 첫 화면부터 동물의 대부분이 보이게 조금만 움직인다. 모델이 고른 초점은 0.2, 나머지는 0.3. 개발 사진 100장에서 정했다(results/phase5-framing.md) */;
   } else {
     const f = p.focus ?? CENTER, z = s.again ? 1.4 : 1, d = 0.05 * (t - 0.5);
     const zoom = [1.02 + 0.1 * t, 1.1, 1.14 - 0.1 * t, 1.08][m], shift = [[0, 0], [0, -d], [0, 0], [d, d]][m];

@@ -10,6 +10,8 @@ The network runs inside the browser and is used for three things:
 2. **Warning** when a photo does not look like a cat or a dog. It never blocks.
 3. **Flagging photos that look already used.** The person who made the page is told, visitors see a note that a photo looks similar, and nothing is blocked.
 
+The app also uses it to aim wide photos at the animal, although that missed its target (section 9b).
+
 This notebook recomputes the evidence for those three jobs, including the parts that did not work. Two things to know before reading:
 
 - The scores come from the Pawpularity data, which was derived from page-view statistics of past listings. Nothing here shows that changing a photo changes views, donations or adoptions.
@@ -728,16 +730,16 @@ lap("browser comparison")
 
 ### 9b. Aiming wide photos at the animal
 
-Wide photos are cropped to a tall window. The app aims that window at the centre of the photo. We tried something else: run the locked model on three windows across the photo and aim where it finds a cat or a dog. The number of windows and the rule came from 100 development photos, and 200 other photos were scored once. The photos are from Open Images, with boxes drawn around the animals by people. The measure is how well the crop lands on that box. When the box is wider than the window, a crop that shows only the body still counts as a success, so the measure cannot tell whether the face shows. We cannot redistribute the photos, so this part is recorded.
+Wide photos are cropped to a tall window. The simple choice is to aim that window at the centre of the photo. We tried something else: run the locked model on three windows across the photo and aim where it finds a cat or a dog. The number of windows and the rule came from 100 development photos, and 200 other photos were scored once. The photos are from Open Images, with boxes drawn around the animals by people. The measure is how well the crop lands on that box. When the box is wider than the window, a crop that shows only the body still counts as a success, so the measure cannot tell whether the face shows. We cannot redistribute the photos, so this part is recorded.
 
 ```python
 aim = recorded("phase5_framing")
 stop, early = aim["stop_center_vs_model"], aim["start_reach_09_vs_03_center"]
 table([["animal well inside the window, once it stops", f"{stop['from']:.0%}", f"{stop['to']:.0%}", f"{stop['diff'] * 100:+.1f} points ({stop['ci95'][0] * 100:+.1f} to {stop['ci95'][1] * 100:+.1f})", f"at least {aim['target_diff'] * 100:+.0f} points"]], [f"{aim['photos']} photos", "fixed centre", "aimed by the model", "difference", "target"])
 assert not aim["met"]
-say(f"""**This misses its target**, so the app keeps the centre, and the volunteer can drag the picture. "Well inside" means the window shows at least {aim['good']:.0%} of the animal's width, or is itself at least {aim['good']:.0%} filled by the animal when the animal is wider. That measure cannot tell whether the face is in view. In this data most animals already sit near the centre, which left little room to improve.
+say(f"""**This misses its target.** We still switched it on in the app later, because we preferred how the pictures looked side by side. That is a matter of taste, not a measured gain, and the verdict here stays as it was. When the model finds no cat or dog, the app uses the centre, and the volunteer can always drag the picture. "Well inside" means the window shows at least {aim['good']:.0%} of the animal's width, or is itself at least {aim['good']:.0%} filled by the animal when the animal is wider. That measure cannot tell whether the face is in view. In this data most animals already sit near the centre, which left little room to improve.
 
-One thing did change. The window used to slide in from far to one side, so at the start of a scene only {early['from']:.0%} of these photos had the animal well inside. We shortened the slide, choosing its length on the development photos, and the figure is now {early['to']:.0%}.""")
+One thing did change. The window used to slide in from far to one side, so at the start of a scene only {early['from']:.0%} of these photos had the animal well inside. We shortened the slide, choosing its length on the development photos, and the figure became {early['to']:.0%} with the centre. For photos the model aims, the slide is shorter still, a length chosen on the same development photos.""")
 ```
 
 ## 10. Scorecard
@@ -752,11 +754,11 @@ trials = [
     ["It notices photos that are not a cat or dog", f"catch {BAR_CATCH:.0%}, false alarms at most {BAR_FALSE:.0%} for both sources", f"{bad[trained].mean():.1%}; {own.mean():.1%} and {other.mean():.1%}", "**not met**"],
     ["It notices altered copies of a photo", f"find {BAR_CATCH:.0%}, false alarms at most {BAR_FALSE:.0%}", f"{found[:, :7].mean():.1%}; {false.mean():.1%}", "met for copies we made"],
     ["It flags scripted posting", f"flag {BAR_CATCH:.0%}, false alarms at most {BAR_FALSE:.0%}", "simulation only", "no verdict"],
-    ["It aims wide photos better than the centre", f"{aim['target_diff'] * 100:+.0f} points or more", f"{stop['diff'] * 100:+.1f} points", "**not met**, not used"],
+    ["It aims wide photos better than the centre", f"{aim['target_diff'] * 100:+.0f} points or more", f"{stop['diff'] * 100:+.1f} points", "**not met**; used anyway, by taste"],
     ["Photo scores help find long waits", "none set", f"QWK {table_model['qwk'].mean():.3f} to {with_photo['qwk'].mean():.3f} in development", "observation"]]
 assert test["rmse"] <= BAR_RMSE and test["order"] >= BAR_ORDER and other.mean() > BAR_FALSE and own.mean() <= BAR_FALSE and bad[trained].mean() >= BAR_CATCH and found[:, :7].mean() >= BAR_CATCH and false.mean() <= BAR_FALSE
 table(trials, ["claim", "target set beforehand", "measured", "outcome"])
-say(f"The phone timings come from a separate recorded run on one high-end Samsung ({timed['device']['model']}): {timed['summary']['infer_1mp_ms']:.0f} ms to run the model on a photo, {timed['summary']['photo_total_ms']:.0f} ms to check a photo from start to finish, and {timed['summary']['reel_ms'] / 1000:.1f} seconds to make a 15-second video. The speed target was written for a mid-range phone, which we have not tried.")
+say(f"The phone timings come from a separate recorded run on one high-end Samsung ({timed['device']['model']}): {timed['summary']['infer_1mp_ms']:.0f} ms to run the model on a photo, {timed['summary']['photo_total_ms']:.0f} ms to check a photo from start to finish (before the app aimed wide photos), and {timed['summary']['reel_ms'] / 1000:.1f} seconds to make a 15-second video. The speed target was written for a mid-range phone, which we have not tried.")
 ```
 
 ## 11. Limits

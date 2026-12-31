@@ -70,12 +70,12 @@ async function add(files) {
   for (const [i, f] of take.entries()) {
     text.textContent = `Photo ${i + 1} of ${take.length}`; meter.value = i;
     let r;
-    try { r = await readPhoto(f.blob); } catch (e) {
+    try { r = await readPhoto(f.blob, { aim: !f.focus }); } catch (e) {
       mine.problems.push(e.code === 'decode' ? `“${f.name}” was left out. This browser can’t open it: the file may be damaged, or not a photo. Try a JPEG or PNG.` : `“${f.name}” was left out because reading it failed. Try adding it again.`);
       continue;
     }
     unchecked ||= !r.checked;
-    mine.photos.push({ key: f.key, name: f.name, blob: r.display, image: await preview(r.display), width: r.width, height: r.height, mode: f.mode ?? defaultMode(r.width, r.height), focus: f.focus ?? null, embedding: r.embedding, hash: r.hash, score: r.score, notPet: r.notPet, sample: !!f.sample, twin: f.sample ? null : twinOf([r.embedding, r.trimmed], others, limit) });
+    mine.photos.push({ key: f.key, name: f.name, blob: r.display, image: await preview(r.display), width: r.width, height: r.height, mode: f.mode ?? defaultMode(r.width, r.height), focus: f.focus ?? r.focus, embedding: r.embedding, hash: r.hash, score: r.score, notPet: r.notPet, sample: !!f.sample, twin: f.sample ? null : twinOf([r.embedding, r.trimmed], others, limit) });
   }
   clearTimeout(slow);
   if (unchecked) mine.problems.push('Photo checks aren’t available in this browser right now. You can still choose the cover yourself.');
@@ -143,7 +143,7 @@ function thumb(p) {
   return c;
 }
 
-/** 세로 화면 틀. 끌거나 화살표 키로 초점을 옮긴다. */
+/** 세로 화면 틀. 끌거나 화살표 키로 초점을 옮긴다. 옮기면 auto 표시가 사라지고 사람이 정한 값이 된다. */
 function cropper(p) {
   const c = h('canvas', { width: 360, height: 640 }), g = c.getContext('2d'), whole = p.mode === 'whole', box = p.mode === 'pan' ? panRect(p) : [0, 0, W, H];
   const draw = () => { g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.fillStyle = '#1F3FD6'; g.fillRect(0, 0, W, H); if (whole) fillRect(g, p, null, 1, ...wholeRect(p)); else fillRect(g, p, p.focus, 1.04, ...box); };

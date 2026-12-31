@@ -1,6 +1,6 @@
 // H6 측정용 Worker: 창마다 잠근 모델에 넣은 값. 앱의 model.js를 그대로 쓴다.
 import { cropPixels, engine, infer, modelPixels } from '/js/model.js';
-import { spans } from './framing-rule.js';
+import { spans } from '/js/aim.js';
 
 onmessage = async ({ data: { blob, counts } }) => {
   await engine(); const bmp = await createImageBitmap(blob), { width, height } = bmp, whole = await infer(modelPixels(bmp)), by = {}, t0 = performance.now();
