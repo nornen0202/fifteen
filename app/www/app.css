@@ -116,7 +116,7 @@ legend { font-size: 1.2rem; font-weight: 700; padding: 0; margin-bottom: 8px; }
 .field label, label.field { display: block; font-weight: 650; }
 .field label small { display: block; font-weight: 450; }
 .field input { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); font: 500 1.05rem "Hanken Grotesk", system-ui, sans-serif; }
-.field input::placeholder { color: var(--ink); font-weight: 400; opacity: 1; }
+.field input::placeholder { color: #66728F; font-weight: 400; opacity: 1; }
 .field input[aria-invalid] { border-color: var(--bad); }
 .count { position: absolute; right: 0; top: 2px; }
 .live { max-width: 240px; }
@@ -307,6 +307,7 @@ progress::-moz-progress-bar { background: var(--ink); }
   .story .live canvas { width: 112px; }
   .share-desk { grid-template-columns: minmax(88px, 1fr) minmax(0, 1.75fr); }
   .share-sheet .button { width: 100%; padding-inline: 8px; text-align: center; }
+  .pet-desk > .full { grid-column: 1 / -1; }
 }
 @media (min-width: 768px) {
   .start { grid-template-columns: minmax(0, 1fr) minmax(208px, 320px); gap: 24px 64px; }
@@ -314,6 +315,9 @@ progress::-moz-progress-bar { background: var(--ink); }
   .example figcaption { margin-top: 8px; }
   .start .second, .start .mine { grid-column: 1; }
   .cover-editor .desk { gap: 16px 32px; }
+  .pet-desk { grid-template-rows: auto 1fr; row-gap: 16px; }
+  .pet-desk > :first-child { grid-row: 1 / span 2; }
+  .pet-desk > .full { grid-column: 2; }
   .cover-editor .photo-order { grid-area: 1 / 2 / span 2; }
   .desk.story { grid-template-columns: minmax(152px, 208px) minmax(0, 1fr); gap: 32px; }
   .give-page { grid-template-columns: minmax(0, 1fr) minmax(0, 456px); gap: 16px 32px; }
