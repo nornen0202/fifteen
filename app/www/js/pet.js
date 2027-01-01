@@ -55,9 +55,9 @@ export async function petPage(id) {
   draw();
 
   const reel = p.video || !help ? null : await petReelOf(p, help, 'help');
-  return h('div', { class: 'page make' }, h('h1', {}, p.video ? `${p.name}’s reel is ready` : p.card ? `${p.name}’s card is ready` : 'No download is ready'), h('div', { class: 'desk ready' },
+  return h('div', { class: 'page make' }, h('h1', {}, p.video ? `${p.name}’s reel is ready` : p.card ? `${p.name}’s card is ready` : 'No download is ready'), h('div', { class: 'desk ready share-desk' },
     p.video ? reelView(p, reel) : p.card ? h('img', { class: 'card', src: URL.createObjectURL(p.card), alt: `Card for ${p.name}, asking for help for ${help?.name ?? 'a shelter animal'}, with a QR code` }) : reel ? reelView(p, reel) : h('p', {}, 'There’s no video in this browser.'),
-    h('div', {}, p.why && why(p.why), help && h('p', {}, `${p.card ? 'The card shows' : 'It ends with'} ${help.name}, who needs `, h('span', { class: 'mark-money' }, rm(help.left)), ` more for ${help.label.toLowerCase()}, and a QR code to their giving page.`),
+    h('div', { class: 'share-sheet' }, p.why && why(p.why), help && h('p', {}, `${p.card ? 'The card shows' : 'It ends with'} ${help.name}, who needs `, h('span', { class: 'mark-money' }, rm(help.left)), ` more for ${help.label.toLowerCase()}, and a QR code to their giving page.`),
       h('div', { class: 'actions' }, p.video && h('button', { type: 'button', class: 'button', onclick: () => download(p.video, `${name}-reel.mp4`) }, 'Download video'), p.card && h('button', { type: 'button', class: 'button', onclick: () => download(p.card, `${name}-card.png`) }, 'Download card')),
       h('p', { class: 'actions' }, again), box)));
 }

@@ -57,7 +57,7 @@ function reporter(c) {
   const box = h('div', { class: 'report' }, h('details', {}, h('summary', {}, 'Report this page'), form)); return box;
 }
 /** 영상 속 QR이 여는 페이지(server/ops.mjs의 pin). 장부가 매시간 비워지는 까닭과 사진의 저작자를 알린다 */
-const pinnedNote = (c) => c.pinned && h('p', { class: 'note' }, 'This page is from our demo video. Gifts reset every hour. ', h('a', { href: '#/how/credits' }, 'See who took the photos'), '.');
+const pinnedNote = (c) => c.pinned && h('p', { class: 'note' }, 'This page is from our demo video. Gifts reset every hour. ', h('span', { class: 'credit-link' }, h('a', { href: '#/how/credits' }, 'See who took the photos'), '.'));
 const simulated = () => h('p', { class: 'simulated', role: 'note' }, 'Simulated payment. No money moves.');
 const bar = (l, goal) => h('div', { class: 'bar', role: 'img', 'aria-label': `${rm(l.received)} of ${rm(goal)} received` }, h('span', { style: `width:${Math.min(100, l.received / goal * 100)}%` }));
 
@@ -82,8 +82,7 @@ export async function givePage(id, query) {
     h('p', { class: 'small match' }, matchLine(c, l)), sum,
     h('details', {}, h('summary', {}, 'About the fees and the match'), h('p', {}, 'The fees are the public rates of Billplz, a Malaysian payment provider, as of 28 December 2026: 1.5% for e-wallets and QR, and a flat RM1.25 for FPX. We have no contract with it, and a shelter’s own rates may differ.'),
       h('p', {}, `${sponsorOf(c)} is made up. It matches what you give before the fee, up to half of the request, and never more than what’s still needed. We assume its payments carry no fee.`)),
-    failed, h('button', { class: 'button big', type: 'submit' }),
-    h('p', { class: 'small' }, 'The shelter takes payment directly. Fifteen takes no share and never holds the money.'));
+    failed, h('button', { class: 'button big', type: 'submit' }));
   const cents = () => { const v = new FormData(form).get('amount'); return v === 'other' ? parseCents(other.value) : Number(v); }, method = () => new FormData(form).get('method');
   const problem = (a) => amountProblem(a) ?? (a > maxGift(l.left, method()) ? tooMuch(l.left, method()) : null);
   const draw = () => {
@@ -115,14 +114,24 @@ export async function givePage(id, query) {
   });
   if (again) { other.value = String(maxGift(l.left, again.method) / 100); failed.textContent = `We didn’t record your ${rm(again.cents)} gift. ${again.text}`; failed.hidden = false; }
   draw();
-  return h('div', {}, simulated(), h('div', { class: 'page give-page' },
-    h('section', { class: 'ask' }, reelView(c, c.video ? null : await reelOf(c)),
-      h('div', {}, h('h1', {}, `Help ${c.name}`), h('p', { class: 'need' }, c.need.label), h('p', { class: 'price', style: `--n:${rm(goal).length}` }, h('span', { class: 'mark-money' }, rm(goal))),
-        bar(l, goal), h('p', {}, h('strong', {}, rm(l.received)), ' received, ', h('strong', {}, rm(l.left)), ' to go'), h('p', {}, h('a', { href: `#/c/${id}/ledger` }, 'See the public ledger')))),
-    h('div', {}, pinnedNote(c), similarNote(c), pet && !l.done && h('p', { class: 'note' }, `Any gift from RM10 opens the full version of ${pet.name}’s reel. It goes to ${c.name}’s shelter, less the payment fee.`), l.done ? h('div', { class: 'give done' }, h('h2', {}, 'This need is paid for'), h('p', {}, `${c.shelter.name} has received ${rm(l.received)} for ${c.name}. The ledger shows every gift.`), h('a', { class: 'button', href: `#/c/${id}/ledger` }, 'Open the ledger'), c.pinned && h('p', {}, h('a', { href: `#/c/${seed.id}` }, 'Try giving on our example, Kopi')))
+  const request = h('div', { class: 'request' },
+    h('h1', {}, `Help ${c.name}`),
+    h('p', { class: 'need' }, c.need.label),
+    h('p', { class: 'price', style: `--n:${rm(goal).length}` }, h('span', { class: 'mark-money' }, rm(goal)), h('span', { class: 'goal-label' }, ' requested')),
+    bar(l, goal), h('p', { class: 'received' }, h('strong', {}, rm(l.received)), ' received, ', h('strong', {}, rm(l.left)), ' to go'));
+  const destination = h('div', { class: 'destination' },
+    h('p', { class: 'route-of-money' }, h('strong', {}, `Recipient: ${c.shelter.name}`), 'The shelter takes payment directly. Fifteen takes no share and never holds the money.'),
+    h('p', { class: 'book-link' }, h('a', { href: `#/c/${id}/ledger` }, 'See the public ledger')));
+  const film = reelView(c, c.video ? null : await reelOf(c));
+  const notes = [pinnedNote(c), similarNote(c), pet && !l.done && h('p', { class: 'note' }, `Any gift from RM10 opens the full version of ${pet.name}’s reel. It goes to ${c.name}’s shelter, less the payment fee.`)];
+  const payment = l.done ? h('div', { class: 'give done' }, h('h2', {}, 'This need is paid for'), h('p', {}, `${c.shelter.name} has received ${rm(l.received)} for ${c.name}. The ledger shows every gift.`), h('a', { class: 'button', href: `#/c/${id}/ledger` }, 'Open the ledger'), c.pinned && h('p', {}, h('a', { href: `#/c/${seed.id}` }, 'Try giving on our example, Kopi')))
       : c.paused ? h('div', { class: 'give done' }, h('h2', {}, 'Gifts are switched off for now'), h('p', {}, 'The ledger is still open. You can try the whole giving flow on our example, Kopi.'), h('a', { class: 'button', href: `#/c/${seed.id}` }, 'Try it with Kopi'))
-      : !c.open ? h('div', { class: 'give done' }, h('h2', {}, 'Gifts aren’t open yet'), h('p', {}, `We haven’t confirmed ${c.shelter.name} yet. Until a person has checked that it’s a real shelter, this page can’t take gifts and isn’t listed anywhere.`)) : form, manage(c, gifts.length)),
-    !c.mine && !c.example && reporter(c)));
+      : !c.open ? h('div', { class: 'give done' }, h('h2', {}, 'Gifts aren’t open yet'), h('p', {}, `We haven’t confirmed ${c.shelter.name} yet. Until a person has checked that it’s a real shelter, this page can’t take gifts and isn’t listed anywhere.`)) : form;
+  return h('div', {}, simulated(), h('div', { class: 'page give-page' },
+    h('section', { class: 'ask' }, request, destination),
+    h('div', { class: 'payment-panel' }, notes, payment),
+    h('div', { class: 'campaign-film' }, film),
+    manage(c, gifts.length), !c.mine && !c.example && reporter(c)));
 }
 
 /** 좁은 화면의 장부: 후원과 매칭을 한 묶음으로, 최근 것부터 세 건. 나머지는 접는다. 값은 모두 ledger()가 계산한 것이다. */

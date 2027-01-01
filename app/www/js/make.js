@@ -46,10 +46,10 @@ const useSamples = async () => {
 
 function photosStep() {
   warmUp().catch(() => {});
-  return h('section', {}, h('h1', {}, isPet() ? 'Add photos of your pet' : 'Add photos of one animal'),
+  return h('section', { class: 'photo-intake' }, h('h1', {}, isPet() ? 'Add photos of your pet' : 'Add photos of one animal'),
     h('p', { class: 'lead' }, 'Use 1 to 8 photos. Portrait photos fill the screen best.'), problems(),
     h('ul', { class: 'terms' }, ['This is a contest demo. It isn’t connected to PetFinder.my, and every payment is simulated.', ...(isPet() ? ['Your pet’s photos and reel stay on this device.'] : [`Your reel gets a giving page online. Anyone with the link can see its photos and words for ${store.keepDays} days, and then we delete it.`, 'Don’t add photos that show people.'])].map((t) => h('li', {}, t))),
-    h('div', { class: 'actions' }, filePicker('Choose photos'), h('button', { type: 'button', class: 'button big plain', onclick: useSamples }, 'Try with sample photos')),
+    h('div', { class: 'actions intake-actions' }, filePicker('Choose photos'), h('button', { type: 'button', class: 'button big plain', onclick: useSamples }, 'Try with sample photos')),
     draft.photos.length > 0 && h('p', {}, h('a', { href: here('cover') }, `Back to your ${draft.photos.length === 1 ? 'photo' : `${draft.photos.length} photos`}`)),
     h('p', { class: 'small' }, 'Photo checks run on your device.'),
     h('div', { class: 'strip', 'aria-hidden': 'true' }, SAMPLE.map((f) => h('img', { src: `/samples/${f}`, alt: '' }))));
@@ -104,7 +104,7 @@ function suggest() {
 /* 2. 표지와 순서 */
 
 function coverStep() {
-  const root = h('section');
+  const root = h('section', { class: 'cover-editor' });
   const redraw = (focus) => { root.replaceChildren(...body()); if (focus) (root.querySelector(`[data-k="${focus}"]:not(:disabled)`) ?? root.querySelector('h1')).focus(); };
   const move = (from, to, focus) => { const [p] = draft.photos.splice(from, 1); draft.photos.splice(to, 0, p); draft.selected = to; draft.touched = true; draft.result = null; redraw(focus); say(to ? `Photo moved to place ${to + 1}` : 'This photo is now the cover'); };
   const remove = (i) => { draft.photos.splice(i, 1); draft.result = null; if (!draft.photos.length) return go('photos'); suggest(); redraw('pick-0'); say('Photo removed'); };
@@ -130,8 +130,8 @@ function coverStep() {
           p.mode !== 'whole' && h('p', { class: 'small', id: 'crop-help' }, 'Drag the picture to keep the animal in frame, or use the arrow keys.'),
           i > 0 && h('button', { type: 'button', class: 'button plain', 'data-k': 'cover', onclick: () => move(i, 0, 'pick-0') }, 'Make this the cover'),
           h('button', { type: 'button', class: 'button plain', onclick: () => remove(i) }, 'Remove photo'))),
-        h('div', {}, h('ol', { class: 'photos' }, draft.photos.map(row)), draft.photos.length < MAX_PHOTOS && filePicker('Add more photos', 'button plain'))),
-      h('div', { class: 'next' }, h('a', { class: 'button big', href: here('story') }, isPet() ? 'Next: story and who to help' : 'Next: story and need'))].filter(Boolean);
+        h('div', { class: 'next' }, h('a', { class: 'button big', href: here('story') }, isPet() ? 'Next: story and who to help' : 'Next: story and need')),
+        h('div', { class: 'photo-order' }, h('ol', { class: 'photos' }, draft.photos.map(row)), draft.photos.length < MAX_PHOTOS && filePicker('Add more photos', 'button plain')))].filter(Boolean);
   };
   redraw();
   return root;
@@ -224,7 +224,8 @@ async function storyStep() {
   isPet() ? h('p', { class: 'small' }, 'Your pet’s photos and reel stay on this device.') : h('p', { class: 'note' }, h('strong', {}, 'This also puts a giving page online. '), `Anyone with the link can see these photos, the name and the story. We delete the page on ${day(Date.now() + store.keepDays * 86_400_000)}, and you can delete it sooner. `, h('a', { href: '#/how' }, 'What we store')),
   h('div', { class: 'next' }, h('button', { type: 'submit', class: 'button big' }, 'Make the reel')));
   view = player(canvas, reelNow());
-  return h('section', {}, h('h1', {}, isPet() ? 'Tell the story, choose who to help' : 'Tell the story, name the need'), h('div', { class: 'desk story' }, form, h('aside', { class: 'live' }, canvas, h('p', { class: 'small' }, 'Preview'))));
+  return h('section', { class: 'story-workspace' }, h('h1', {}, isPet() ? 'Tell the story, choose who to help' : 'Tell the story, name the need'),
+    h('div', { class: 'desk story' }, h('aside', { class: 'live' }, canvas, h('p', { class: 'small' }, 'Preview')), form));
 }
 
 /* 4. 영상 */
@@ -297,9 +298,8 @@ function finished(root, { campaign: c, reel, card, why, saved, moved, trouble })
   const name = slug(c.name), file = c.video ? new File([c.video], `${name}-reel.mp4`, { type: 'video/mp4' }) : card && new File([card], `${name}-card.png`, { type: 'image/png' }), url = linkOf(c.id);
   const share = file && navigator.canShare?.({ files: [file] }) && h('button', { type: 'button', class: 'button plain', onclick: () => navigator.share({ files: [file], title: `Help ${c.name}`, text: `${c.name} needs ${rm(c.need.cents)} for ${c.need.label.toLowerCase()}. Contest demo: payments are simulated and no money moves.${trouble ? '' : ' ' + url}` }).catch((e) => { if (e.name !== 'AbortError') say('Sharing didn’t work. Download the file instead.'); }) }, 'Share');
   root.replaceChildren(h('h1', {}, file ? `${c.name}’s ${kind} is ready` : 'No download is ready'),
-    h('div', { class: 'desk ready' }, c.video ? reelView(c, reel) : card ? h('img', { class: 'card', src: URL.createObjectURL(card), alt: `Card asking for ${rm(c.need.cents)} for ${c.need.label}${trouble ? '' : ', with a QR code'}` }) : h('p', {}, trouble ? 'Your photos and story are still here.' : 'The giving page still works.'),
-      h('div', {}, !c.video && h('p', { class: 'note' }, why ?? WHY.encode), SAVED[saved] && h('p', { class: 'note' }, SAVED[saved](c.sent, file)),
-        noticed(c),
+    h('div', { class: 'desk ready share-desk' }, c.video ? reelView(c, reel) : card ? h('img', { class: 'card', src: URL.createObjectURL(card), alt: `Card asking for ${rm(c.need.cents)} for ${c.need.label}${trouble ? '' : ', with a QR code'}` }) : h('p', {}, trouble ? 'Your photos and story are still here.' : 'The giving page still works.'),
+      h('div', { class: 'share-sheet' }, !c.video && h('p', { class: 'note' }, why ?? WHY.encode), SAVED[saved] && h('p', { class: 'note' }, SAVED[saved](c.sent, file)),
         file && h('p', {}, c.video ? 'The last three seconds show ' : 'The card shows ', h('span', { class: 'mark-money' }, rm(c.need.cents)), ` for ${c.need.label.toLowerCase()}${trouble ? '.' : ', with a QR code that opens the giving page.'}`),
         trouble && h('div', { class: 'note', id: 'not-online' }, h('p', {}, h('strong', {}, 'The giving page isn’t online yet. '), trouble.message), file && h('p', {}, trouble.code === 'taken' ? 'Try again to get a new giving page.' : `The ${kind} has no QR code for now. We’ll add one when the page goes online.`),
           h('p', {}, h('a', { href: `#/c/${seed.id}` }, 'Try giving on our example, Kopi'))),
@@ -307,6 +307,7 @@ function finished(root, { campaign: c, reel, card, why, saved, moved, trouble })
         h('p', {}, !trouble ? h('a', { class: 'button big', href: `#/c/${c.id}` }, 'Open the giving page') : trouble.code === 'taken' ? h('button', { type: 'button', class: 'button big', onclick: () => { mine.result = null; render(root); } }, 'Try again')
           : h('button', { type: 'button', class: 'button big', onclick: async (e) => { e.target.disabled = true; e.target.textContent = 'Trying again'; await putOnline(mine); if (!mine.result.trouble) { e.target.textContent = 'Adding the QR code'; await swap(mine); } if (root.isConnected) { finished(root, mine.result); say(mine.result.trouble?.message ?? 'The giving page is online.'); } } }, 'Put the giving page online')),
         h('div', { class: 'actions' }, c.video && h('button', { type: 'button', class: 'button plain', onclick: () => download(c.video, `${name}-reel.mp4`) }, 'Download video'), card && h('button', { type: 'button', class: 'button plain', onclick: () => download(card, `${name}-card.png`) }, 'Download card'), share),
+        noticed(c),
         !trouble && h('p', { class: 'small' }, `Anyone with the link can open the giving page until ${day(c.expires)}. You can delete it there sooner.`),
         h('p', { class: 'actions' }, h('a', { href: '#/make/story' }, 'Edit the story'), h('a', { href: '#/make/photos', onclick: reset }, 'Start another')))));
 }
