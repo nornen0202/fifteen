@@ -243,6 +243,7 @@ progress::-moz-progress-bar { background: var(--ink); }
 .slips .when { flex-wrap: wrap; gap: 4px 16px; }
 .facts, .sums { max-width: 100%; }
 .sums th, .sums td { padding-inline: 6px; }
+.sums th, .book th { overflow-wrap: normal; }
 .make-photos .terms { margin: 0 0 16px; padding-left: 20px; }
 .make-photos .terms li + li { margin-top: 8px; }
 .strip { margin-top: 16px; }
